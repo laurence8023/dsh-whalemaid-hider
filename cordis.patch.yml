@@ -1,0 +1,6 @@
+- insert:
+    - id: dsh-whalemaid-hider
+      name: dsh-whalemaid-hider
+      config:
+        hideLeftMaid: true
+        hideRightMaid: true
