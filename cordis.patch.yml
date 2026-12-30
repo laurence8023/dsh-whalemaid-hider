@@ -4,3 +4,4 @@
       config:
         hideLeftMaid: true
         hideRightMaid: true
+        rightMaidGlasses: false

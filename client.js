@@ -1,12 +1,13 @@
 /* ============================================================
    dsh-whalemaid-hider — browser half.
 
-   Hides only the two whale-maid figures that the Maid Atelier skin
+   Hides the two whale-maid figures that the Maid Atelier skin
    (@smalltailqwq/dsh-client-ui-skin-maid-atelier) seats inside the
-   conversation area:
+   conversation area, and lets the right-hand seat switch between its
+   regular and glasses artwork:
      left  -> img[data-maid-character="left"]
-     right -> img[data-maid-character="right"], plus its glasses
-              variant img[data-maid-character="vision"]
+     right -> img[data-maid-character="right"]  (regular)
+              img[data-maid-character="vision"] (glasses variant)
 
    The skin already tags its own character stage and figures with
    stable data attributes. Ownership is read from those attributes;
@@ -27,7 +28,7 @@ window.__ModuleLoader__.load({
     const STYLE_ID = 'dsh-whalemaid-hider-style';
 
     const ZH = {
-      summary: '隐藏深海女仆工坊皮肤在对话页面左右两侧显示的两个鲸鱼娘女仆立绘。左侧、右侧各有一个开关，两个开关默认全部开启。',
+      summary: '隐藏深海女仆工坊皮肤在对话页面左右两侧显示的两个鲸鱼娘女仆立绘，并可切换右侧鲸鱼娘是否戴眼镜。隐藏左侧、隐藏右侧默认开启，右侧戴眼镜默认关闭。',
       loading: '正在读取配置…',
       unavailable: '无法读取本插件的配置。',
       readOnly: '当前配置为只读，无法修改。',
@@ -39,9 +40,11 @@ window.__ModuleLoader__.load({
       leftDesc: '隐藏对话区左下角的左侧鲸鱼娘立绘；右侧鲸鱼娘、宫殿背景、侧栏装饰和其他界面照常显示。',
       rightTitle: '隐藏右侧鲸鱼娘',
       rightDesc: '隐藏对话区右下角的右侧鲸鱼娘立绘，包括她戴眼镜的替身形态；左侧鲸鱼娘、宫殿背景、侧栏装饰和其他界面照常显示。',
+      glassesTitle: '右侧鲸鱼娘戴眼镜',
+      glassesDesc: '开启后右侧鲸鱼娘改用戴眼镜的立绘，关闭则显示普通右侧立绘，立即生效：本开关优先于皮肤自己的“Flash 戴眼镜”选项。仅在右侧鲸鱼娘显示时起作用；隐藏右侧鲸鱼娘开启或皮肤自己隐藏立绘时，本项不会强制显示她。',
     };
     const EN = {
-      summary: 'Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations. There is one switch for each side, and both are on by default.',
+      summary: 'Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations, and switches the right whale maid between her regular and glasses artwork. Hiding the left and right figures is on by default; glasses on the right are off by default.',
       loading: 'Loading configuration…',
       unavailable: 'This plugin’s configuration is unavailable.',
       readOnly: 'The configuration is read-only; nothing can be changed.',
@@ -53,11 +56,14 @@ window.__ModuleLoader__.load({
       leftDesc: 'Hides the whale-maid figure at the lower left of the conversation area. The right figure, palace backdrop, sidebar ornaments, and all other UI stay visible.',
       rightTitle: 'Hide the right whale maid',
       rightDesc: 'Hides the whale-maid figure at the lower right of the conversation area, including her glasses variant. The left figure, palace backdrop, sidebar ornaments, and all other UI stay visible.',
+      glassesTitle: 'Show glasses on the right whale maid',
+      glassesDesc: 'When on, the right whale maid uses her glasses artwork; when off, she uses her regular artwork. Applies immediately and takes precedence over the skin’s own “Glasses for Flash” option for the right figure. Only works while the right whale maid is shown; it will not force her visible while Hide the right whale maid is on or while the skin itself hides the artwork.',
     };
 
     const FIELDS = [
       { key: 'hideLeftMaid', title: 'leftTitle', desc: 'leftDesc' },
       { key: 'hideRightMaid', title: 'rightTitle', desc: 'rightDesc' },
+      { key: 'rightMaidGlasses', title: 'glassesTitle', desc: 'glassesDesc' },
     ];
 
     /** One stylesheet holds the configuration page look and, when enabled, the hiding rules. */
@@ -98,21 +104,60 @@ window.__ModuleLoader__.load({
      * a glasses ("vision") variant the skin shows instead of it in some model
      * modes. Hiding the right whale maid covers both.
      */
-    const RIGHT_MAIDS = `${STAGE} [data-maid-character="right"], ${STAGE} [data-maid-character="vision"]`;
+    const RIGHT_MAID = `${STAGE} [data-maid-character="right"]`;
+    const GLASSES_MAID = `${STAGE} [data-maid-character="vision"]`;
+    /** Both right-hand alternatives, used while the right maid is hidden. */
+    const RIGHT_MAIDS = `${RIGHT_MAID}, ${GLASSES_MAID}`;
+
+    /**
+     * Contexts in which the skin itself lets the right-hand seat show:
+     * the skin's artwork is not switched off, and — when the skin's
+     * "match the model" mode is enabled — the selected model is the one the
+     * skin seats on the right (Flash). Outside these contexts the skin
+     * hides the right seat (other model, model not yet known, artwork
+     * hidden, crowded layout) and the glasses rules must not revive it.
+     * The skin also hides the right seat in a crowded layout while a Pro
+     * model is selected even when model-matching is off.
+     */
+    const RIGHT_SEAT_SCOPES = [
+      `html:not([data-dsh-whale-maid-art="hidden"]):not([data-dsh-whale-maid-model-exit="enabled"]):not([data-dsh-whale-model="pro"][data-maid-figures-crowded]) ${STAGE}`,
+      `html:not([data-dsh-whale-maid-art="hidden"])[data-dsh-whale-maid-model-exit="enabled"][data-dsh-whale-model="flash"] ${STAGE}`,
+    ];
+
+    /** Select one figure only in the contexts where the skin shows the right seat. */
+    function rightSeat(node) {
+      return RIGHT_SEAT_SCOPES.map((scope) => `${scope} ${node}`).join(', ');
+    }
 
     /* ---------- hiding rules ---------- */
 
     function hidingCss(value) {
-      const v = value && typeof value === 'object' ? value : {};
-      const selectors = [];
-      if (v.hideLeftMaid === true) selectors.push(LEFT_MAID);
-      if (v.hideRightMaid === true) selectors.push(RIGHT_MAIDS);
       // Keep each figure's box in layout (no display:none): the skin measures
       // both boxes to decide spacing and model-mode slides. Turning a figure
       // invisible must not make the skin think the other one is crowded.
-      return selectors.length > 0
-        ? `${selectors.join(',')}{visibility:hidden !important;opacity:0 !important;pointer-events:none !important;}`
-        : '';
+      const HIDE = 'visibility:hidden !important;opacity:0 !important;pointer-events:none !important;';
+      // Skin v0.4 shows its glasses artwork through these same two declarations.
+      const SHOW = 'visibility:visible !important;opacity:1 !important;';
+      const v = value && typeof value === 'object' ? value : {};
+      let css = '';
+      if (v.hideLeftMaid === true) css += `${LEFT_MAID}{${HIDE}}`;
+      if (v.hideRightMaid === true) {
+        // Hiding the right maid covers both of her artworks.
+        css += `${RIGHT_MAIDS}{${HIDE}}`;
+      } else if (v.rightMaidGlasses === true) {
+        // Glasses requested: swap the right seat's regular artwork for the glasses artwork,
+        // but only where the skin itself would show the right seat.
+        css += `${rightSeat('[data-maid-character="right"]')}{${HIDE}}`;
+        css += `${rightSeat('[data-maid-character="vision"]')}{${SHOW}}`;
+      } else {
+        // Default: the ordinary right artwork. Never show the glasses variant.
+        css += `${GLASSES_MAID}{${HIDE}}`;
+        // The skin's own "Glasses for Flash" option hides the ordinary right figure and
+        // shows the glasses artwork. This switch takes precedence for the right seat while
+        // the skin lets that seat show, so the ordinary artwork stays visible instead.
+        css += `html:not([data-dsh-whale-maid-art="hidden"])[data-dsh-whale-maid-model-exit="enabled"][data-dsh-whale-model="flash"][data-dsh-whale-maid-flash-glasses="on"] ${STAGE} [data-maid-character="right"]{${SHOW}}`;
+      }
+      return css;
     }
 
     /**

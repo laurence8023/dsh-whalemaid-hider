@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Whale maid figure hider",
-    "description": "Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations. Each side has its own switch, both are on by default, and both appear directly on this plugin's page. Clear a switch to bring that figure back; the skin itself and its other ornaments are untouched.",
+    "title": "Whale maid figure hider and glasses switch",
+    "description": "Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations, and switches the right whale maid between her regular and glasses artwork. Hiding the left and right is on by default; glasses on the right are off by default. All three switches appear directly on this plugin's page and apply and save immediately; the skin itself and its other ornaments are untouched.",
     "detail": "docs/DETAIL.md"
   }
 }
