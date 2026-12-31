@@ -1,7 +1,7 @@
 {
   "name": "dsh-whalemaid-hider",
-  "version": "0.1.1",
-  "description": "Hides the two whale-maid figures that the Maid Atelier skin shows at the left and right of conversations in DeepSeek Harness, and switches the right whale maid between her regular and glasses artwork. Hiding the left and right is on by default; glasses on the right are off by default. All switches appear directly on this plugin's page in Plugins.",
+  "version": "0.1.2",
+  "description": "Hides the two whale-maid figures that the Maid Atelier skin shows at the left and right of conversations in DeepSeek Harness, switches the right whale maid between her regular and glasses artwork, and adjusts the sidebar workspace banner height (22–54 px, default 54 px). Hiding the left and right is on by default; glasses on the right are off by default. All settings appear directly on this plugin's page in Plugins.",
   "type": "module",
   "license": "MIT",
   "author": "laurence8023",

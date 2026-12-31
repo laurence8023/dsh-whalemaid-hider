@@ -15,6 +15,11 @@
    Hiding uses visibility/opacity rather than display so the figure's
    layout box stays intact for the skin's own fit calculation: the
    remaining figure stays where it is and nothing is pushed around.
+   It also exposes the skin's workspace banner height (22–54 px, default
+   54 px) through one numeric setting: the skin's own
+   `--maid-workspace-row-height` variable is declared in this plugin's
+   stylesheet under the skin's body scope, so it wins while the plugin is
+   active and disappears without touching the skin when the plugin goes.
    ============================================================ */
 window.__ModuleLoader__.load({
   id: 'dsh-whalemaid-hider',
@@ -28,7 +33,7 @@ window.__ModuleLoader__.load({
     const STYLE_ID = 'dsh-whalemaid-hider-style';
 
     const ZH = {
-      summary: '隐藏深海女仆工坊皮肤在对话页面左右两侧显示的两个鲸鱼娘女仆立绘，并可切换右侧鲸鱼娘是否戴眼镜。隐藏左侧、隐藏右侧默认开启，右侧戴眼镜默认关闭。',
+      summary: '隐藏深海女仆工坊皮肤在对话页面左右两侧显示的两个鲸鱼娘女仆立绘，切换右侧鲸鱼娘是否戴眼镜，并调整侧栏工作区横幅高度。隐藏左侧、隐藏右侧默认开启，右侧戴眼镜默认关闭，横幅高度默认 54 px。',
       loading: '正在读取配置…',
       unavailable: '无法读取本插件的配置。',
       readOnly: '当前配置为只读，无法修改。',
@@ -42,9 +47,11 @@ window.__ModuleLoader__.load({
       rightDesc: '隐藏对话区右下角的右侧鲸鱼娘立绘，包括她戴眼镜的替身形态；左侧鲸鱼娘、宫殿背景、侧栏装饰和其他界面照常显示。',
       glassesTitle: '右侧鲸鱼娘戴眼镜',
       glassesDesc: '开启后右侧鲸鱼娘改用戴眼镜的立绘，关闭则显示普通右侧立绘，立即生效：本开关优先于皮肤自己的“Flash 戴眼镜”选项。仅在右侧鲸鱼娘显示时起作用；隐藏右侧鲸鱼娘开启或皮肤自己隐藏立绘时，本项不会强制显示她。',
+      heightTitle: '工作区横幅高度',
+      heightDesc: '调节侧栏里每个工作区横幅的最小高度：22–54 px，默认 54 px，数值越小越紧凑。本设置直接调整皮肤自带的同名变量，立即生效；由本插件设置时优先于皮肤/皮肤管理器里的同名设置。',
     };
     const EN = {
-      summary: 'Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations, and switches the right whale maid between her regular and glasses artwork. Hiding the left and right figures is on by default; glasses on the right are off by default.',
+      summary: 'Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations, switches the right whale maid between her regular and glasses artwork, and adjusts the sidebar workspace banner height. Hiding the left and right figures is on by default; glasses on the right are off by default; the banner height defaults to 54 px.',
       loading: 'Loading configuration…',
       unavailable: 'This plugin’s configuration is unavailable.',
       readOnly: 'The configuration is read-only; nothing can be changed.',
@@ -58,6 +65,8 @@ window.__ModuleLoader__.load({
       rightDesc: 'Hides the whale-maid figure at the lower right of the conversation area, including her glasses variant. The left figure, palace backdrop, sidebar ornaments, and all other UI stay visible.',
       glassesTitle: 'Show glasses on the right whale maid',
       glassesDesc: 'When on, the right whale maid uses her glasses artwork; when off, she uses her regular artwork. Applies immediately and takes precedence over the skin’s own “Glasses for Flash” option for the right figure. Only works while the right whale maid is shown; it will not force her visible while Hide the right whale maid is on or while the skin itself hides the artwork.',
+      heightTitle: 'Workspace banner height',
+      heightDesc: 'Minimum height of each workspace banner in the sidebar: 22–54 px, default 54 px (smaller is more compact). Adjusts the skin’s own variable and applies immediately; while set here it takes precedence over the skin manager’s setting of the same name.',
     };
 
     const FIELDS = [
@@ -65,6 +74,17 @@ window.__ModuleLoader__.load({
       { key: 'hideRightMaid', title: 'rightTitle', desc: 'rightDesc' },
       { key: 'rightMaidGlasses', title: 'glassesTitle', desc: 'glassesDesc' },
     ];
+
+    /** Workspace banner height: the same range and default the Maid Atelier skin exposes (22–54 px). */
+    const ROW_HEIGHT_MIN = 22;
+    const ROW_HEIGHT_MAX = 54;
+    const ROW_HEIGHT_DEFAULT = 54;
+
+    /** Clamp any stored value into the skin's range (a missing value means the skin's 54 px default). */
+    function rowHeight(value) {
+      if (typeof value !== 'number' || !Number.isFinite(value)) return ROW_HEIGHT_DEFAULT;
+      return Math.min(ROW_HEIGHT_MAX, Math.max(ROW_HEIGHT_MIN, Math.round(value)));
+    }
 
     /** One stylesheet holds the configuration page look and, when enabled, the hiding rules. */
     const PAGE_CSS = `
@@ -81,6 +101,11 @@ window.__ModuleLoader__.load({
 .wmh-switch{width:18px;height:18px;margin:0;accent-color:var(--dsw-alias-brand-primary);cursor:pointer;}
 .wmh-switch:disabled{cursor:default;opacity:.5;}
 .wmh-switch:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;}
+.wmh-range-control{display:inline-flex;align-items:center;gap:10px;flex:none;}
+.wmh-range{width:140px;height:22px;margin:0;accent-color:var(--dsw-alias-brand-primary);cursor:pointer;}
+.wmh-range:disabled{cursor:default;opacity:.5;}
+.wmh-range:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;border-radius:4px;}
+.wmh-range-value{min-width:46px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary);white-space:nowrap;}
 .wmh-note,.wmh-ok,.wmh-error{margin:0;font-size:12px;line-height:1.5;}
 .wmh-note{color:var(--dsw-alias-label-secondary);}
 .wmh-ok{color:var(--dsw-alias-state-success-primary);}
@@ -157,6 +182,13 @@ window.__ModuleLoader__.load({
         // the skin lets that seat show, so the ordinary artwork stays visible instead.
         css += `html:not([data-dsh-whale-maid-art="hidden"])[data-dsh-whale-maid-model-exit="enabled"][data-dsh-whale-model="flash"][data-dsh-whale-maid-flash-glasses="on"] ${STAGE} [data-maid-character="right"]{${SHOW}}`;
       }
+      // Workspace banner height. The skin reads `--maid-workspace-row-height`
+      // (its own 54 px fallback) for the min-height and paddings of every
+      // [data-maid-workspace-row]. The skin / skin manager may write the
+      // variable inline on <html>, where it is inherited; declaring it on
+      // <body data-dsh-maid-atelier> in our own stylesheet overrides that
+      // inherited value, and removing our <style> restores the skin's value.
+      css += `body[data-dsh-maid-atelier]{--maid-workspace-row-height:${rowHeight(v.workspaceRowHeight)}px;}`;
       return css;
     }
 
@@ -198,13 +230,16 @@ window.__ModuleLoader__.load({
         const snapshot = React.useSyncExternalStore(subscribeForm, getFormSnapshot, getFormSnapshot);
         const [pending, setPending] = React.useState(null);
         const [notice, setNotice] = React.useState(null);
+        const value = snapshot.value && typeof snapshot.value === 'object' ? snapshot.value : {};
+        const acceptedHeight = rowHeight(value.workspaceRowHeight);
+        const [draftHeight, setDraftHeight] = React.useState(null);
+        React.useEffect(() => { setDraftHeight(null); }, [acceptedHeight]);
 
         if (props.view === 'summary') return h('span', null, t('summary'));
 
         const status = snapshot.status;
-        const value = snapshot.value && typeof snapshot.value === 'object' ? snapshot.value : {};
         const writable = status === 'ready' && snapshot.writable === true;
-        const onToggle = (field, next) => {
+        const save = (field, next) => {
           if (pending !== null) return;
           setPending(field);
           setNotice(null);
@@ -212,12 +247,21 @@ window.__ModuleLoader__.load({
             .then(() => form.set(field, next))
             .then((accepted) => {
               setPending(null);
+              setDraftHeight(null);
               setNotice(accepted ? { kind: 'ok', text: t('saved') } : { kind: 'error', text: t('saveRefused') });
             })
             .catch(() => {
               setPending(null);
+              setDraftHeight(null);
               setNotice({ kind: 'error', text: t('saveFailed') });
             });
+        };
+        const onToggle = (field, next) => save(field, next);
+        const shownHeight = draftHeight === null ? acceptedHeight : draftHeight;
+        const commitHeight = () => {
+          if (pending !== null || draftHeight === null) return;
+          if (draftHeight === acceptedHeight) { setDraftHeight(null); return; }
+          save('workspaceRowHeight', draftHeight);
         };
 
         const children = [];
@@ -246,6 +290,33 @@ window.__ModuleLoader__.load({
             const control = h('span', { className: 'wmh-control' }, saving, toggle);
             return h('label', { key: field.key, className: 'wmh-row' }, text, control);
           });
+          const heightSaving = pending === 'workspaceRowHeight'
+            ? h('span', { className: 'wmh-saving', 'aria-hidden': true }, t('saving'))
+            : null;
+          const range = h('input', {
+            id: 'wmh-workspace-row-height',
+            type: 'range',
+            className: 'wmh-range',
+            min: ROW_HEIGHT_MIN,
+            max: ROW_HEIGHT_MAX,
+            step: 1,
+            value: shownHeight,
+            disabled: !writable || pending !== null,
+            'aria-label': t('heightTitle'),
+            'aria-valuetext': `${shownHeight} px`,
+            onChange: (event) => { if (pending === null) setDraftHeight(Number(event.target.value)); },
+            onPointerUp: commitHeight,
+            onKeyUp: commitHeight,
+            onBlur: commitHeight,
+          });
+          rows.push(h('div', { key: 'workspaceRowHeight', className: 'wmh-row' },
+            h('span', { className: 'wmh-text' },
+              h('span', { className: 'wmh-title' }, t('heightTitle')),
+              h('span', { className: 'wmh-desc' }, t('heightDesc'))),
+            h('span', { className: 'wmh-control' }, heightSaving,
+              h('span', { className: 'wmh-range-control' },
+                range,
+                h('output', { className: 'wmh-range-value', htmlFor: 'wmh-workspace-row-height' }, `${shownHeight} px`)))));
           children.push(h('div', { key: 'list', className: 'wmh-list' }, rows));
         }
         if (notice !== null) {

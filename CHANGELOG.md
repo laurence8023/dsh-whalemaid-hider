@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.2] — 2027-01-01
+
+### Added
+
+- Fourth persisted setting **“Workspace banner height”** (`workspaceRowHeight`), shown at the bottom of the plugin's page as a 22–54 px slider (step 1 px, **default 54 px**) with the current value shown beside it. It reuses the Maid Atelier skin's own `--maid-workspace-row-height` variable (min-height and paddings of every sidebar workspace banner, plus its crest/ribbon sizing), so smaller values make workspaces more compact; conversations are unaffected.
+- The height is declared on the skin's `<body data-dsh-maid-atelier>` scope inside this plugin's own `<style>` element, which overrides the skin manager's / skin's inherited value while the plugin is active and restores it when the plugin is disabled or removed. No skin attribute, inline style or storage is written.
+- The slider previews live while dragging and saves on release / blur / arrow keys; values are constrained to the skin's own range (22–54, default 54) in both the Host Config schema and the Client.
+- Host `Config` gained the numeric field with `.min(22).max(54).step(1).default(54).volatile()`; `cordis.patch.yml` adds `workspaceRowHeight: 54`; metadata titles/descriptions, detail documents and both READMEs were updated for the fourth setting.
+
 ## [0.1.1] — 2026-12-30
 
 ### Added
