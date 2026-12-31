@@ -1,7 +1,7 @@
 {
   "name": "dsh-whalemaid-hider",
-  "version": "0.1.2",
-  "description": "Hides the two whale-maid figures that the Maid Atelier skin shows at the left and right of conversations in DeepSeek Harness, switches the right whale maid between her regular and glasses artwork, and adjusts the sidebar workspace banner height (22–54 px, default 54 px). Hiding the left and right is on by default; glasses on the right are off by default. All settings appear directly on this plugin's page in Plugins.",
+  "version": "0.1.6",
+  "description": "Hides the two whale-maid figures that the Maid Atelier skin shows at the left and right of conversations in DeepSeek Harness, switches the right whale maid between her regular and glasses artwork, and adjusts the sidebar: workspace banner height (22–54 px), navigation row height (24–48 px), conversation list row height (24–48 px), section spacing (−8 to 8 px, negative tightens) and four independent font sizes (12–18 px) for navigation labels, the Workspaces heading, workspace names and conversation names. Hiding the left and right is on by default; glasses on the right are off by default; every slider defaults to its native value and has a Reset to default button. All settings appear directly on this plugin page in Plugins.",
   "type": "module",
   "license": "MIT",
   "author": "laurence8023",

@@ -6,3 +6,10 @@
         hideRightMaid: true
         rightMaidGlasses: false
         workspaceRowHeight: 54
+        sidebarNavRowHeight: 32
+        sidebarSessionRowHeight: 32
+        sidebarSectionGap: 0
+        sidebarNavFontSize: 14
+        sidebarSectionFontSize: 15
+        sidebarWorkspaceFontSize: 15
+        sidebarSessionFontSize: 13

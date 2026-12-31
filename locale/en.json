@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Whale maid hider, glasses switch and banner height",
-    "description": "Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations, switches the right whale maid between her regular and glasses artwork, and adjusts the sidebar workspace banner height (22–54 px, default 54 px). Hiding the left and right is on by default; glasses on the right are off by default. All settings appear directly on this plugin's page and apply and save immediately; the skin itself and its other ornaments are untouched.",
+    "title": "Whale maid figure hider",
+    "description": "Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations, switches the right whale maid between her regular and glasses artwork, and adjusts the sidebar: workspace banner height (22–54 px), navigation row height (24–48 px), conversation list row height (24–48 px), section spacing (−8…+8 px, negative tightens) and four independent font sizes (12–18 px) for navigation labels, the Workspaces heading, workspace names and conversation names. Hiding the left and right is on by default; glasses on the right are off by default; every other slider defaults to its native value and every slider has a Reset to default button. All settings appear on this plugin's page and apply and save immediately; the skin itself and its other ornaments are untouched.",
     "detail": "docs/DETAIL.md"
   }
 }
