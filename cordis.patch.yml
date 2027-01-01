@@ -5,11 +5,18 @@
         hideLeftMaid: true
         hideRightMaid: true
         rightMaidGlasses: false
-        workspaceRowHeight: 54
-        sidebarNavRowHeight: 32
-        sidebarSessionRowHeight: 32
-        sidebarSectionGap: 0
-        sidebarNavFontSize: 14
-        sidebarSectionFontSize: 15
-        sidebarWorkspaceFontSize: 15
+        immersiveTop: true
+        captionRight: true
+        landingTrim: true
+        landingTrimHeight: 65
+        captionRightInset: 146
+        workspaceRowHeight: 30
+        sidebarNavRowHeight: 24
+        sidebarSessionRowHeight: 24
+        sidebarSectionGap: -5
+        sidebarNavFontSize: 13
+        sidebarSectionFontSize: 13
+        sidebarWorkspaceFontSize: 13
         sidebarSessionFontSize: 13
+        sceneBrightnessLight: 80
+        pinButtonVisible: true
