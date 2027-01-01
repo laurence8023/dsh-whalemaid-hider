@@ -37,7 +37,7 @@ window.__ModuleLoader__.load({
     const STYLE_ID = 'dsh-whalemaid-hider-style';
 
     const ZH = {
-      summary: '隐藏深海女仆工坊皮肤在对话页面左右两侧显示的两个鲸鱼娘女仆立绘，切换右侧鲸鱼娘是否戴眼镜，把顶栏「应用 编辑」菜单右对齐并可调它与窗口右沿的距离（用来避开其它插件放在顶栏右侧的按钮），并调整侧栏工作区横幅高度、侧栏导航行高、会话清单行高、侧栏段落间距（−8…+8 px，负值收紧）以及导航文字 / 「工作区」标题 / 工作区名 / 会话名四组独立字号。安装后即为紧凑模式（默认）：横幅 30、导航行高 24、会话行高 24、段落间距 −5、四组字号 13 px、对话页也用新建会话上沿（65 px）；隐藏左右立绘、顶到顶、菜单右对齐（菜单距右沿 146 px）、浅色背景亮度 80%、置顶按钮兼容也都默认开启，右侧戴眼镜默认关闭。每个滑杆都有“恢复原生”按钮，回到皮肤 / DSH 的原生值（横幅 54、两种行高各 32、段落间距 0、字号 14/15/15/13 px、上沿高度 56 px、菜单距右沿 146 px、亮度 80%）。页面顶部还有“快速设置”：一键「非紧凑模式（原生）」（整套原生尺寸）或一键「紧凑模式（默认）」（本插件安装后的默认紧凑参数）；两项都不会改动「浅色背景亮度」和「置顶按钮未选中时保持可见」。页面倒数第二项是「浅色背景亮度」滑杆（60–100%），最后一项是「置顶按钮未选中时保持可见」开关（仅改善 dsh-always-on-top 置顶按钮未置顶时的可见度）。',
+      summary: '安装即为紧凑模式。顶部的「紧凑模式（默认）」「非紧凑模式（原生）」预置只改「紧凑模式」一栏；展开详情可逐项微调，每个滑杆也能单独「恢复原生」。鲸鱼娘立绘、亮度和兼容开关都不受预置影响。',
       loading: '正在读取配置…',
       unavailable: '无法读取本插件的配置。',
       readOnly: '当前配置为只读，无法修改。',
@@ -46,59 +46,69 @@ window.__ModuleLoader__.load({
       saveRefused: '保存被拒绝，请重试。',
       saveFailed: '保存失败，请检查 DSH 配置是否可写。',
       leftTitle: '隐藏左侧鲸鱼娘',
-      leftDesc: '隐藏对话区左下角的左侧鲸鱼娘立绘；右侧鲸鱼娘、宫殿背景、侧栏装饰和其他界面照常显示。',
+      leftDesc: '隐藏对话页左下角的左侧鲸鱼娘立绘。',
       rightTitle: '隐藏右侧鲸鱼娘',
-      rightDesc: '隐藏对话区右下角的右侧鲸鱼娘立绘，包括她戴眼镜的替身形态；左侧鲸鱼娘、宫殿背景、侧栏装饰和其他界面照常显示。',
+      rightDesc: '隐藏对话页右下角的右侧鲸鱼娘立绘，包括她的眼镜形态。',
       glassesTitle: '右侧鲸鱼娘戴眼镜',
-      glassesDesc: '开启后右侧鲸鱼娘改用戴眼镜的立绘，关闭则显示普通右侧立绘，立即生效：本开关优先于皮肤自己的“Flash 戴眼镜”选项。仅在右侧鲸鱼娘显示时起作用；隐藏右侧鲸鱼娘开启或皮肤自己隐藏立绘时，本项不会强制显示她。',
+      glassesDesc: '右侧显示时改用戴眼镜的立绘。优先于皮肤自己的眼镜选项；右侧被隐藏时不起作用。',
       heightTitle: '工作区横幅高度',
-      heightDesc: '调节侧栏里每个工作区横幅的最小高度：22–54 px，默认 30 px（紧凑模式；皮肤原生 54 px），数值越小越紧凑。本设置直接调整皮肤自带的同名变量，立即生效；由本插件设置时优先于皮肤/皮肤管理器里的同名设置。',
+      heightDesc: '侧栏工作区横幅的最小高度：22–54 px，默认 30 px（皮肤原生 54 px）。数值越小越紧凑，只影响工作区、不影响会话。',
       immersiveTitle: '顶到顶 · 沉浸式顶栏（实验性）',
-      immersiveDesc: '实验性功能，默认开启。开启后（仅 Windows 桌面窗口、女仆工坊皮肤）侧栏与对话栏都从窗口最顶端开始，不再留出标题栏那条 40 px 空带：侧栏深蓝底与金边顶到上沿，对话栏顶部的大圆角深蓝标题区也向上延伸、更高更宽敞。开启时，新建会话页顶部的深蓝底 + 蝴蝶结 + 白色蕾丝花边也改用「新建会话上沿高度」滑块的高度（与对话页花边对齐）。顶部的「应用 编辑」菜单自动移到右上角窗口按钮左侧，侧栏的品牌行与折叠按钮保持原位、不再压到「应用 编辑」，右上角窗口按钮和拖动窗口都照常可用。关闭即完全恢复原样。',
+      immersiveDesc: '侧栏与对话栏从窗口最顶端开始，不再留出标题栏那条空带。仅 Windows 桌面窗口、女仆工坊皮肤下生效。',
       captionRightTitle: '顶栏菜单右对齐（实验性）',
-      captionRightDesc: '实验性功能，默认开启。开启后（仅 Windows 桌面窗口、女仆工坊皮肤）把窗口左上角的「应用」「编辑」两个菜单按钮移到右上角，位于最小化 / 最大化 / 关闭三个窗口按钮的左侧；其余界面不动。菜单距窗口右沿的距离由下方「顶栏菜单距右沿距离」滑块调节：顶栏右侧若有其它插件的按钮与菜单重叠，把数值调大即可让菜单向左躲避。本项独立生效，不受「顶到顶」开关影响：关闭后即使「顶到顶」仍开着，菜单也会回到原生位置。',
+      captionRightDesc: '把「应用」「编辑」菜单移到右上角窗口按钮左侧。独立于「顶到顶」；仅 Windows 桌面窗口、女仆工坊皮肤下生效。',
       captionInsetTitle: '顶栏菜单距右沿距离',
-      captionInsetDesc: '「顶栏菜单右对齐」生效时，菜单右边缘到窗口右边缘的距离：138–480 px，默认 146 px（原生最小化 / 最大化 / 关闭三键约占右侧 138 px，再留 8 px 间隙），步进 1 px。数值越大菜单越靠左：顶栏右侧有其它插件的按钮与菜单冲突时，把数值调大即可避开。若顶栏挂着 dsh-always-on-top 的置顶按钮，菜单会自动至少让出该按钮的宽度和间隙（不会小于 182 px）。关闭「顶栏菜单右对齐」时本项不起作用。',
+      captionInsetDesc: '「顶栏菜单右对齐」开启时生效：菜单右边缘距窗口右沿 138–480 px（默认 146 px）。调大即可避开顶栏右侧其它插件的按钮；挂着置顶按钮时自动让出位置。',
       landingTrimTitle: '对话页也用「新建会话」上沿（实验性）',
-      landingTrimDesc: '实验性功能，默认开启（安装即紧凑模式）。开启后（仅 Windows 桌面窗口、女仆工坊皮肤）对话页顶部改用新建会话页那条深蓝底 + 蝴蝶结 + 白色蕾丝花边的顶饰，不再随会话建立切换成金线织锦花纹那条；新建会话页本身不变。关闭即恢复皮肤在对话页的原生顶饰（金线织锦花纹），与「顶到顶」是否开启无关。「非紧凑模式（原生）」也会关闭本项。无论这一项还是「顶到顶」开启，这条花边上方贴图里那条很细的金色发丝线都会被固定为黯淡的暗金色，不再随开关右侧栏等时机时亮时暗、看上去像多出一条金线。',
+      landingTrimDesc: '对话页顶部也使用新建会话页的蝴蝶结花边，不再随会话切换成金线织锦；关闭则恢复皮肤原生顶饰。仅 Windows 桌面窗口、女仆工坊皮肤下生效。',
       landingHeightTitle: '新建会话上沿高度',
-      landingHeightDesc: '顶部那条深蓝底 + 蝴蝶结 + 白色蕾丝花边的总高度：56–120 px，默认 65 px（紧凑模式；皮肤原生 56 px），步进 1 px。它对新建会话页生效的时机：开启「顶到顶 · 沉浸式顶栏」时（花边下沿与窗口按钮对齐）；对对话页生效的时机：开启「对话页也用「新建会话」上沿」时（无论「顶到顶」开没开，对话页都用这个高度）。数值调大时，蝴蝶结、金线、白蕾丝保持原生大小与形状不变、整组向下移动，多出的高度全部是它上方的同色深蓝填充；调回 56 即恢复原生位置。对话页标题始终排在花边下方。关闭「对话页也用「新建会话」上沿」时，对话页不受本项影响。',
+      landingHeightDesc: '顶部蝴蝶结花边的总高度：56–120 px，默认 65 px（原生 56 px）。调大时花边整体下移，多出的高度是同色深蓝填充，蝴蝶结与蕾丝保持原样。',
       navRowTitle: '侧栏导航行高',
-      navRowDesc: '调节展开的侧栏里「插件」「插件市场」……「更多」等每个导航项的高度：24–48 px，默认 24 px（紧凑模式；DSH 原生 32 px）。数值越小越紧凑；只影响展开的侧栏，收成图标栏时不变。',
+      navRowDesc: '展开的侧栏里「插件」「更多」等每个导航项的行高：24–48 px，默认 24 px（原生 32 px）。折叠成图标栏时不变。',
       sessionRowTitle: '会话清单行高',
-      sessionRowDesc: '调节侧栏会话列表里每个对话所占一行的高度：24–48 px，默认 24 px（紧凑模式；皮肤原生 32 px）。数值越小列表越紧凑；只改会话行的行高，不动时间、图标和「展开其余 N 个会话」。',
+      sessionRowDesc: '侧栏会话列表里每个对话所占一行的高度：24–48 px，默认 24 px（原生 32 px）。只改行高，不动文字、图标与时间。',
       sectionGapTitle: '侧栏段落间距',
-      sectionGapDesc: '在原生留白基础上调整「新会话」到导航列表、各导航项之间、以及导航列表到「工作区」的纵向间距：−8 到 8 px，默认 −5 px（紧凑模式；原生 0 px 即保持现状）。负值收紧（数值越小越紧，最多从每处留白里扣 8 px，扣到 0 为止），正值放松（数值越大间距越大）。',
+      sectionGapDesc: '「新会话」到导航列表、导航项之间、导航列表到「工作区」的纵向间距：−8…+8 px，默认 −5 px（原生 0 px）。负值收紧，正值放松。',
       navFontTitle: '导航文字字号',
-      navFontDesc: '展开的侧栏里「插件」「插件市场」……「更多」等导航项文字的字号：12–18 px，默认 13 px（紧凑模式；DSH 原生 14 px）。数值越大文字越大；只改导航项文字，不动其他位置。',
+      navFontDesc: '展开的侧栏里导航项文字的字号：12–18 px，默认 13 px（原生 14 px）。',
       sectionFontTitle: '「工作区」标题字号',
-      sectionFontDesc: '侧栏里「工作区」那个小标题文字的字号：12–18 px，默认 13 px（紧凑模式；皮肤原生 15 px）。数值越大文字越大；只改这个标题，不动它右边的搜索/视图/添加按钮和工作区列表。',
+      sectionFontDesc: '侧栏「工作区」小标题的字号：12–18 px，默认 13 px（原生 15 px）。',
       workspaceFontTitle: '工作区名字号',
-      workspaceFontDesc: '侧栏工作区列表里每个工作区名字（含嵌套工作区）的字号：12–18 px，默认 13 px（紧凑模式；皮肤原生 15 px，嵌套工作区原生 14 px）。数值越大文字越大；只改工作区名字，不动会话名和旁边的图标。',
+      workspaceFontDesc: '侧栏工作区名字的字号（含嵌套工作区）：12–18 px，默认 13 px（原生 15 px，嵌套 14 px）。',
       sessionFontTitle: '会话名字号',
-      sessionFontDesc: '侧栏会话列表里每个会话名字的字号：12–18 px，默认 13 px（紧凑模式；皮肤原生也是 13 px）。数值越大文字越大；只改会话名，不动时间、图标和「展开其余 N 个会话」。',
+      sessionFontDesc: '侧栏会话列表里会话名的字号：12–18 px，默认 13 px（原生 13 px）。',
       brightnessTitle: '浅色背景亮度',
-      brightnessDesc: '对应女仆工坊皮肤自己的「浅色背景亮度」设置：只影响浅色主题下的宫殿背景（含两侧立绘所在的舞台），数值是亮度百分比：60–100%，默认 80%，步进 1 px。数值越小背景越暗，100% 为原图亮度。本设置改写皮肤同名变量 `--maid-scene-brightness-light`，立即生效；由本插件设置时优先于皮肤/皮肤管理器的同名设置；关闭插件即回到皮肤自己的值。仅浅色主题生效，深色主题不受影响。「紧凑模式（默认）」与「非紧凑模式（原生）」都不会改动本项；点本项的「恢复原生」回到皮肤默认的 80%。',
-      pinButtonTitle: '置顶按钮未选中时保持可见（实验性）',
-      pinButtonDesc: '实验性兼容功能，默认开启。dsh-always-on-top 的置顶按钮在未选中时原本只有 55% 不透明度、且文字颜色从界面继承（浅色主题下是深色字），落在深蓝顶栏上几乎看不见。开启后，本插件只在该按钮「未置顶」状态（没有 .is-on / .is-busy / .is-error）时提高它的不透明度和图标对比度：未置顶时图标为顶栏上的浅色、不透明度 92%，鼠标悬停时完全不透明并带淡淡底色；已置顶（蓝色高亮）、忙碌、出错这三种状态保持 dsh-always-on-top 自己的样式不动。本项不修改该插件任何文件，只在它出现时通过本插件样式表覆盖颜色；它没装或不显示时无任何作用。',
+      brightnessDesc: '浅色主题下宫殿背景的亮度：60–100%，默认 80%，100% 为原图亮度。只影响浅色主题，深色主题不变。',
+      pinButtonTitle: 'dsh-always-on-top：置顶按钮未选中时保持可见（实验性）',
+      pinButtonDesc: '它的置顶按钮在未置顶时几乎看不见。开启后只把未置顶状态的图标提亮到清晰可辨（悬停更亮）；已置顶、忙碌、出错状态保持原样。',
+      billingBlendTitle: '@kenz1117/dsh-ui-usage-billing：侧栏用量卡片融入皮肤（实验性）',
+      billingBlendDesc: '把它的「今日消耗 Token」卡片改成深蓝侧栏风格：平时透明，只留数字与图标；指向或聚焦时浮现深蓝底、暖金框与淡金微光，并关掉悬停扫光。只改配色与过渡，不改尺寸、数字与大面板。',
+      figuresGroupTitle: '鲸鱼娘立绘',
+      compactTopTitle: '顶栏与花边',
+      compactSidebarTitle: '侧栏高度与间距',
+      compactFontsTitle: '字号',
+      detailsShow: '展开详情（{count} 项）',
+      detailsHide: '收起详情',
+      compatGroupTitle: '与其它插件兼容',
+      compatGroupDesc: '只在本插件的样式表里覆盖外观，不改对方文件；对方没装或没显示对应界面时不起作用。',
       reset: '恢复原生',
       resetAria: '恢复原生 {value}',
       decrease: '减小 {value}',
       increase: '增大 {value}',
       valueAria: '{title}（{unit}）',
-      quickTitle: '快速设置',
-      quickDesc: '一键套用整组参数，立即生效并保存。',
+      quickTitle: '小屏紧凑模式',
+      quickDesc: '预置只改此栏：顶栏与花边、侧栏高度与间距、字号。「鲸鱼娘立绘」「浅色背景亮度」「与其它插件兼容」均保持不变。',
       quickNative: '非紧凑模式（原生）',
-      quickNativeTip: '非紧凑模式（原生）：把侧栏与上沿恢复为皮肤 / DSH 的原生尺寸——工作区横幅 54、导航行高 32、会话行高 32、段落间距 0、四组字号 14/15/15/13 px；关闭「对话页也用新建会话上沿」（对话页恢复原生金线织锦）、上沿高度回到原生 56 px。隐藏左右立绘、顶到顶、菜单右对齐保持开启，菜单距右沿 146 px，不戴眼镜。不改变「浅色背景亮度」和「置顶按钮未选中时保持可见」。',
+      quickNativeTip: '此栏全部取原生值：顶到顶、菜单右对齐与菜单距右沿 146 px 不变，关闭对话页的蝴蝶结上沿，上沿高度 56 px，横幅 54 px，导航与会话行高 32 px，段落间距 0 px，导航文字 / 「工作区」标题 / 工作区名 / 会话名字号 14/15/15/13 px。',
       quickNativeAlready: '当前已是非紧凑模式（原生）',
       quickNativeDone: '已切换为非紧凑模式（原生）',
       quickCompact: '紧凑模式（默认）',
-      quickCompactTip: '紧凑模式（默认）：本插件安装后的默认参数——横幅 30、导航行高 24、会话行高 24、段落间距 −5、四组字号 13 px；开启「对话页也用新建会话上沿」，上沿高度 65 px；顶到顶、菜单右对齐保持开启，菜单距右沿 146 px，不戴眼镜，隐藏左右立绘。不改变「浅色背景亮度」和「置顶按钮未选中时保持可见」。',
+      quickCompactTip: '此栏全部取紧凑默认：顶到顶、菜单右对齐与菜单距右沿 146 px 不变，开启对话页的蝴蝶结上沿，上沿高度 65 px，横幅 30 px，导航与会话行高 24 px，段落间距 −5 px，导航文字 / 「工作区」标题 / 工作区名 / 会话名字号 13 px。',
       quickCompactAlready: '当前已是紧凑模式（默认）',
       quickCompactDone: '已切换为紧凑模式（默认）',
     };
     const EN = {
-      summary: 'Hides the two whale-maid figures that the Maid Atelier skin shows on the left and right of conversations, switches the right whale maid between her regular and glasses artwork, right-aligns the 应用 / 编辑 caption menu and moves it away from the window’s right edge by a slider (to dodge buttons other plugins put at the top right), and adjusts the sidebar: workspace banner height, navigation row height, conversation list row height, section spacing (−8…+8 px, negative tightens) and four independent font sizes (navigation labels / Workspaces heading / workspace names / conversation names). Installing the plugin gives you compact mode (the default): banner 30, navigation row 24, conversation row 24, section spacing −5, all four font groups 13 px, and the new-session trim (65 px) on the conversation page too; hiding both figures, Edge-to-edge top, the right-aligned menu (146 px from the right edge), light background brightness 80% and the pin-button polish are also on by default, glasses are off. Every slider has a “Restore native” button that returns it to the skin / DSH value (banner 54, rows 32/32, spacing 0, fonts 14/15/15/13 px, trim height 56 px, menu inset 146 px, brightness 80%). At the top, Quick setup offers one-click “Non-compact (native)” (the whole native set) and “Compact mode (default)” (this plugin’s default compact set); neither touches “Light background brightness” or “Keep the pin button visible while unpinned”. The second-to-last row is the “Light background brightness” slider (60–100%); the very last is the “Keep the pin button visible while unpinned” switch (a compatibility polish for the dsh-always-on-top pin button while unpinned).',
+      summary: 'Installs in compact mode. The presets at the top — “Compact mode (default)” and “Non-compact (native)” — change only the compact-mode card. Its details let you fine-tune each setting, and every slider also has its own “Restore native”. Whale-maid figures, brightness and the compatibility switches are left as they are.',
       loading: 'Loading configuration…',
       unavailable: 'This plugin’s configuration is unavailable.',
       readOnly: 'The configuration is read-only; nothing can be changed.',
@@ -107,67 +117,82 @@ window.__ModuleLoader__.load({
       saveRefused: 'The save was refused. Try again.',
       saveFailed: 'Save failed. Check that the DSH configuration accepts writes.',
       leftTitle: 'Hide the left whale maid',
-      leftDesc: 'Hides the whale-maid figure at the lower left of the conversation area. The right figure, palace backdrop, sidebar ornaments, and all other UI stay visible.',
+      leftDesc: 'Hides the whale-maid figure at the lower left of the conversation area.',
       rightTitle: 'Hide the right whale maid',
-      rightDesc: 'Hides the whale-maid figure at the lower right of the conversation area, including her glasses variant. The left figure, palace backdrop, sidebar ornaments, and all other UI stay visible.',
+      rightDesc: 'Hides the whale-maid figure at the lower right, including her glasses form.',
       glassesTitle: 'Show glasses on the right whale maid',
-      glassesDesc: 'When on, the right whale maid uses her glasses artwork; when off, she uses her regular artwork. Applies immediately and takes precedence over the skin’s own “Glasses for Flash” option for the right figure. Only works while the right whale maid is shown; it will not force her visible while Hide the right whale maid is on or while the skin itself hides the artwork.',
+      glassesDesc: 'Uses the glasses artwork for the right figure when she is visible. Takes precedence over the skin’s own glasses option; has no effect while the right figure is hidden.',
       heightTitle: 'Workspace banner height',
-      heightDesc: 'Minimum height of each workspace banner in the sidebar: 22–54 px, default 30 px (compact mode; the skin’s native value is 54 px); smaller is more compact. Adjusts the skin’s own variable and applies immediately; while set here it takes precedence over the skin manager’s setting of the same name.',
+      heightDesc: 'Minimum height of each workspace banner in the sidebar: 22–54 px, default 30 px (skin native 54 px). Smaller is tighter; affects workspaces only, not conversation rows.',
       immersiveTitle: 'Edge-to-edge top · immersive title bar (experimental)',
-      immersiveDesc: 'Experimental, off by default. When on (Windows desktop window, Maid Atelier skin only), the sidebar and conversation column both start at the very top of the window instead of below the 40 px caption band: the sidebar’s deep-blue ground and gold frame reach the top edge, and the conversation column’s rounded dark-blue title header extends upward, taller and roomier. The new-session page’s deep-blue band, bow and white lace also follow the “New-session top trim height” slider while this is on, so their lace edge lines up with the conversation page. The caption menus (应用 / 编辑) move to the top right, just left of the window buttons, so they no longer cover the sidebar’s brand row; the brand row and collapse button stay where they are, the window buttons and window dragging keep working. Turning it off restores the original layout completely.',
+      immersiveDesc: 'Starts the sidebar and conversation column at the very top of the window, removing the caption strip. Windows desktop window and Maid Atelier skin only.',
       captionRightTitle: 'Right-aligned caption menu (experimental)',
-      captionRightDesc: 'Experimental, on by default. When on (Windows desktop window, Maid Atelier skin only), moves the 应用 / 编辑 menu buttons from the top-left corner to the top right, left of the minimise / maximise / close buttons. Nothing else changes. The distance from the window’s right edge is set by the “Caption menu distance from right edge” slider below: if buttons from another plugin sit at the top right and collide with the menu, raise the value to move the menu left, out of their way. Independent of Edge-to-edge top: turning it off puts the menu back natively even while Edge-to-edge top stays on.',
+      captionRightDesc: 'Moves the 应用 / 编辑 menus to the top right, left of the window buttons. Independent of Edge-to-edge top; Windows desktop window and Maid Atelier skin only.',
       captionInsetTitle: 'Caption menu distance from right edge',
-      captionInsetDesc: 'While the caption menu is right-aligned: distance from the window’s right edge to the menu’s right edge, 138–480 px, default 146 px (the native minimise / maximise / close buttons take about 138 px, plus an 8 px gap), step 1 px. Larger moves the menu further left — raise it when buttons from other plugins at the top right collide with the menu. When the dsh-always-on-top pin button is present, the menu automatically leaves at least that button’s width and a gap (never less than 182 px). Has no effect while “Right-aligned caption menu” is off.',
+      captionInsetDesc: 'While the caption menu is right-aligned: distance from the window’s right edge to the menu, 138–480 px (default 146 px). Raise it to clear buttons other plugins place at the top right; it automatically makes room for the pin button.',
       landingTrimTitle: 'Use the new-session top trim during conversations (experimental)',
-      landingTrimDesc: 'Experimental, on by default (installing the plugin gives you compact mode). When on (Windows desktop window, Maid Atelier skin only), the conversation page keeps the new-session top ornament — deep-blue band with the ribbon bow and white lace — instead of switching to the gold-lined damask band once a session exists. The new-session page itself is unchanged. Turning it off restores the skin’s native ornament on the conversation page (the gold-lined damask band), regardless of whether “Edge-to-edge top” is on; “Non-compact (native)” also turns this off. Whenever this option or “Edge-to-edge top” is on, the faint upper gold hairline baked into that ornament artwork is held in a steady dim tone, so it no longer flickers brighter or dimmer (for example when opening the right sidebar) and reads as a second gold line.',
+      landingTrimDesc: 'Keeps the new-session bow-and-lace ornament on the conversation page instead of the native gold damask. Off restores the skin’s own ornament. Windows desktop window and Maid Atelier skin only.',
       landingHeightTitle: 'New-session top trim height',
-      landingHeightDesc: 'Total height of the deep-blue band with the ribbon bow and white lace at the top: 56–120 px, default 65 px (compact mode; the skin’s native value is 56 px), step 1 px. It applies to the new-session page while “Edge-to-edge top · immersive title bar” is on (the lace edge then lines up with the window buttons); it applies to the conversation page while “Use the new-session top trim during conversations” is on (the conversation page uses this height whether or not Edge-to-edge top is on). Raising it never resizes or redraws the bow, gold line or white lace — they keep their native size and move down together as a whole, while the extra height is all same-colour deep-blue fill added above them. Back at 56 they return to their native place. The conversation title always sits below the lace. While “Use the new-session top trim during conversations” is off, the conversation page is not affected by this setting.',
+      landingHeightDesc: 'Total height of the bow-and-lace top trim: 56–120 px, default 65 px (native 56 px). Raising it moves the ornament down unchanged and fills the extra space above it with the same deep blue.',
       navRowTitle: 'Sidebar navigation row height',
-      navRowDesc: 'Height of each navigation row in the expanded sidebar (Plugins, Plugins market, … More): 24–48 px, default 24 px (compact mode; DSH’s native value is 32 px). Smaller is more compact; only the expanded sidebar is affected, never the collapsed icon rail.',
+      navRowDesc: 'Height of each navigation row in the expanded sidebar (Plugins, More, …): 24–48 px, default 24 px (native 32 px). The collapsed icon rail is unchanged.',
       sessionRowTitle: 'Conversation list row height',
-      sessionRowDesc: 'Height of each conversation row in the sidebar list: 24–48 px, default 24 px (compact mode; the skin’s native value is 32 px). Smaller is more compact; only the row height changes, not times, icons or “Show N more conversations”.',
+      sessionRowDesc: 'Height of each row in the sidebar conversation list: 24–48 px, default 24 px (native 32 px). Only the row height changes — not text, icons or timestamps.',
       sectionGapTitle: 'Sidebar section spacing',
-      sectionGapDesc: 'Adjusts the vertical gaps from New session to the navigation list, between navigation rows, and from the navigation list to Workspaces: −8 to 8 px, default −5 px (compact mode; native is 0 px, leave as-is). Negative values tighten (smaller is tighter; up to 8 px is taken from each native gap, never below zero); positive values loosen (larger means more space).',
+      sectionGapDesc: 'Vertical gaps from New session to the navigation list, between navigation rows, and from the list to Workspaces: −8…+8 px, default −5 px (native 0 px). Negative tightens, positive loosens.',
       navFontTitle: 'Navigation text font size',
-      navFontDesc: 'Font size of the navigation item labels in the expanded sidebar (Plugins, Plugins market, … More): 12–18 px, default 13 px (compact mode; DSH’s native value is 14 px). Larger means bigger text; only these labels change.',
+      navFontDesc: 'Font size of navigation labels in the expanded sidebar: 12–18 px, default 13 px (native 14 px).',
       sectionFontTitle: '“Workspaces” heading font size',
-      sectionFontDesc: 'Font size of the small “Workspaces” heading in the sidebar: 12–18 px, default 13 px (compact mode; the skin’s native value is 15 px). Larger means bigger text; only that heading changes — its search/view/add buttons and the workspace list are untouched.',
+      sectionFontDesc: 'Font size of the small “Workspaces” heading in the sidebar: 12–18 px, default 13 px (native 15 px).',
       workspaceFontTitle: 'Workspace name font size',
-      workspaceFontDesc: 'Font size of each workspace name in the sidebar (nested workspaces included): 12–18 px, default 13 px (compact mode; the skin’s native value is 15 px, nested workspaces 14 px). Larger means bigger text; only the workspace names change, not conversation names or the icons beside them.',
+      workspaceFontDesc: 'Font size of workspace names in the sidebar (nested workspaces included): 12–18 px, default 13 px (native 15 px; nested 14 px).',
       sessionFontTitle: 'Conversation name font size',
-      sessionFontDesc: 'Font size of each conversation name in the sidebar: 12–18 px, default 13 px (compact mode; the skin’s native value is also 13 px). Larger means bigger text; only the conversation names change — times, icons and “Show N more conversations” are untouched.',
+      sessionFontDesc: 'Font size of conversation names in the sidebar list: 12–18 px, default 13 px (native 13 px).',
       brightnessTitle: 'Light background brightness',
-      brightnessDesc: 'The Maid Atelier skin’s own “Light background brightness” setting: affects only the palace backdrop on the light theme (the stage that holds both figures). It is a brightness percentage: 60–100%, default 80%, step 1. Smaller darkens the scene; 100% is the original artwork brightness. This setting writes the skin’s own variable `--maid-scene-brightness-light` and applies immediately; while set here it takes precedence over the skin / skin manager’s setting of the same name; turning the plugin off returns the skin’s own value. Light theme only — the dark theme is untouched. Neither “Compact mode (default)” nor “Non-compact (native)” changes this setting; its own “Restore native” button returns it to the skin’s default 80%.',
-      pinButtonTitle: 'Keep the pin button visible while unpinned (experimental)',
-      pinButtonDesc: 'Experimental compatibility feature, on by default. When unpinned, the dsh-always-on-top pin button comes with only 55% opacity and a text colour inherited from the page (dark ink on the light theme), so on the deep-blue caption band it is nearly invisible. While on, this plugin raises the button’s opacity and icon contrast in its UNPINNED state only (no .is-on / .is-busy / .is-error): the icon becomes light on the caption band at 92% opacity, fully opaque with a faint background on hover; the pinned (blue highlighted), busy and error states keep dsh-always-on-top’s own styling. Nothing in that plugin is modified — while it is present, only this plugin’s stylesheet overrides the colours; when it is not installed or not shown, nothing happens. Also applies on the dark theme.',
+      brightnessDesc: 'Brightness of the palace backdrop in the light theme: 60–100%, default 80%, where 100% is the original artwork. Light theme only.',
+      pinButtonTitle: 'dsh-always-on-top: keep the pin button visible while unpinned (experimental)',
+      pinButtonDesc: 'Its pin button is nearly invisible while unpinned. When on, only the unpinned state gets a clearly visible light icon (brighter on hover); pinned, busy and error states keep their own styling.',
+      billingBlendTitle: '@kenz1117/dsh-ui-usage-billing: blend its sidebar usage card into the skin (experimental)',
+      billingBlendDesc: 'Restyles its “Today’s tokens” card in the deep-blue sidebar look: transparent at rest with only the number and icons; on hover or focus a deep-blue backdrop, warm-gold frame and faint gold glow fade in, and the hover glint is switched off. Colours and transitions only — size, numbers and the dashboard are untouched.',
+      figuresGroupTitle: 'Whale-maid figures',
+      compactTopTitle: 'Caption bar and top trim',
+      compactSidebarTitle: 'Sidebar heights and spacing',
+      compactFontsTitle: 'Font sizes',
+      detailsShow: 'Show details ({count})',
+      detailsHide: 'Hide details',
+      compatGroupTitle: 'Compatibility with other plugins',
+      compatGroupDesc: 'Appearance only, through this plugin’s own stylesheet — the other plugins’ files are never changed. Each switch does nothing while that plugin is absent or its UI is not shown.',
       reset: 'Restore native',
       resetAria: 'Restore native {value}',
       decrease: 'Decrease {value}',
       increase: 'Increase {value}',
       valueAria: '{title} ({unit})',
-      quickTitle: 'Quick setup',
-      quickDesc: 'Apply a whole set of values in one click; takes effect and saves immediately.',
+      quickTitle: 'Small-screen compact mode',
+      quickDesc: 'These presets change only this card: Caption bar and top trim, Sidebar heights and spacing, Font sizes. Whale-maid figures, Light background brightness and Compatibility with other plugins stay as they are.',
       quickNative: 'Non-compact (native)',
-      quickNativeTip: 'Non-compact (native): returns the sidebar and top trim to the skin / DSH native sizes — workspace banner 54, navigation row 32, conversation row 32, section spacing 0, fonts 14/15/15/13 px; turns “Use the new-session top trim during conversations” off (the conversation page returns to the native gold damask) and puts the trim height back to the native 56 px. Hiding both figures, Edge-to-edge top and the right-aligned menu stay on, caption menu inset 146 px, glasses off. Does not change “Light background brightness” or “Keep the pin button visible while unpinned”.',
+      quickNativeTip: 'Sets every setting in this card to the native values: Edge-to-edge top, the right-aligned menu and its 146 px inset stay on; the bow-and-lace trim on the conversation page is turned off; trim height 56 px, banner 54 px, navigation and conversation rows 32 px, section spacing 0 px, font sizes for navigation labels / the “Workspaces” heading / workspace names / conversation names 14/15/15/13 px.',
       quickNativeAlready: 'Already non-compact (native)',
       quickNativeDone: 'Switched to non-compact (native)',
       quickCompact: 'Compact mode (default)',
-      quickCompactTip: 'Compact mode (default): this plugin’s default set after installing — banner 30, navigation row 24, conversation row 24, section spacing −5, all four font groups 13 px; “Use the new-session top trim during conversations” on with trim height 65 px; Edge-to-edge top and the right-aligned menu stay on, caption menu inset 146 px, glasses off, both figures hidden. Does not change “Light background brightness” or “Keep the pin button visible while unpinned”.',
+      quickCompactTip: 'Sets every setting in this card to the compact defaults: Edge-to-edge top, the right-aligned menu and its 146 px inset stay on; the bow-and-lace trim on the conversation page is turned on; trim height 65 px, banner 30 px, navigation and conversation rows 24 px, section spacing −5 px, font sizes for navigation labels / the “Workspaces” heading / workspace names / conversation names 13 px.',
       quickCompactAlready: 'Already in compact mode (default)',
       quickCompactDone: 'Switched to compact mode (default)',
     };
 
     const FIELDS = [
-      { key: 'hideLeftMaid', title: 'leftTitle', desc: 'leftDesc', fallback: true },
-      { key: 'hideRightMaid', title: 'rightTitle', desc: 'rightDesc', fallback: true },
-      { key: 'rightMaidGlasses', title: 'glassesTitle', desc: 'glassesDesc', fallback: false },
-      { key: 'immersiveTop', title: 'immersiveTitle', desc: 'immersiveDesc', fallback: true },
-      { key: 'captionRight', title: 'captionRightTitle', desc: 'captionRightDesc', fallback: true },
-      { key: 'landingTrim', title: 'landingTrimTitle', desc: 'landingTrimDesc', fallback: false },
-      // Rendered after all numeric settings (see `tail`), at the very end of the page.
-      { key: 'pinButtonVisible', title: 'pinButtonTitle', desc: 'pinButtonDesc', fallback: true, tail: true },
+      // `group` is the card a switch is shown in (see the page layout): the
+      // whale-maid figures card, the compact-mode details, or the
+      // compatibility card. FIELDS order is the order inside each card.
+      { key: 'hideLeftMaid', title: 'leftTitle', desc: 'leftDesc', fallback: true, group: 'figures' },
+      { key: 'hideRightMaid', title: 'rightTitle', desc: 'rightDesc', fallback: true, group: 'figures' },
+      { key: 'rightMaidGlasses', title: 'glassesTitle', desc: 'glassesDesc', fallback: false, group: 'figures' },
+      { key: 'immersiveTop', title: 'immersiveTitle', desc: 'immersiveDesc', fallback: true, group: 'compact' },
+      { key: 'captionRight', title: 'captionRightTitle', desc: 'captionRightDesc', fallback: true, group: 'compact' },
+      { key: 'landingTrim', title: 'landingTrimTitle', desc: 'landingTrimDesc', fallback: false, group: 'compact' },
+      // The compatibility card comes last on the page: the always-on-top pin
+      // switch first, then the optional billing plugin's card as the last row.
+      { key: 'pinButtonVisible', title: 'pinButtonTitle', desc: 'pinButtonDesc', fallback: true, group: 'compat' },
+      { key: 'billingCardBlend', title: 'billingBlendTitle', desc: 'billingBlendDesc', fallback: true, group: 'compat' },
     ];
 
     /**
@@ -286,35 +311,56 @@ window.__ModuleLoader__.load({
       { key: 'sidebarSectionFontSize', title: 'sectionFontTitle', desc: 'sectionFontDesc', min: FONT_MIN, max: FONT_MAX, normalize: sectionFontSize, native: SECTION_FONT_NATIVE, unit: 'px' },
       { key: 'sidebarWorkspaceFontSize', title: 'workspaceFontTitle', desc: 'workspaceFontDesc', min: FONT_MIN, max: FONT_MAX, normalize: workspaceFontSize, native: WORKSPACE_FONT_NATIVE, unit: 'px' },
       { key: 'sidebarSessionFontSize', title: 'sessionFontTitle', desc: 'sessionFontDesc', min: FONT_MIN, max: FONT_MAX, normalize: sessionFontSize, native: SESSION_FONT_NATIVE, unit: 'px' },
-      // Second-to-last setting on the page; the pin-button compatibility switch follows it.
+      // Last numeric slider on the page; the two compatibility switches follow it.
       { key: 'sceneBrightnessLight', title: 'brightnessTitle', desc: 'brightnessDesc', min: SCENE_BRIGHTNESS_MIN, max: SCENE_BRIGHTNESS_MAX, normalize: sceneBrightnessLight, native: SCENE_BRIGHTNESS_DEFAULT, unit: '%' },
     ];
 
     /**
-     * Quick setup presets — the two layout states offered at the top of the page.
-     *   compact — the plugin's DEFAULT state since 0.1.7: what a fresh
-     *             install resolves to (schema defaults + bundled cordis.patch.yml)
-     *             and the tuned compact set — banner 30, navigation
-     *             row 24, conversation row 24, gap −5, all four font groups
-     *             13 px, landing trim on the conversation page on with the
-     *             tuned 65 px height, inset 146.
-     *   native  — “Non-compact (native)”: the skin's / DSH's own sizes — banner
-     *             54, navigation row 32, conversation row 32, gap 0, fonts
-     *             14/15/15/13 px, landing trim off (native gold damask on the
-     *             conversation page) and the native 56 px landing height.
-     * Both sets cover the same 16 layout fields and deliberately do NOT list
-     * `sceneBrightnessLight` or `pinButtonVisible`: those two are independent
-     * personal choices, never changed by either quick-setup button (the
-     * brightness has its own “Restore native” button; the pin compatibility
-     * switch is a plain toggle). Keys are compared against the resolved
-     * configuration, so a preset's button disables itself while the
-     * configuration already equals it.
+     * Rows of the compact-mode details, in display order, split into three
+     * labelled sub-groups. Light background brightness is deliberately not
+     * here: it is a personal preference in its own standalone card between
+     * the compact card and the compatibility card, and no preset writes it.
+     */
+    const COMPACT_DETAILS = [
+      { id: 'top', title: 'compactTopTitle',
+        fields: ['immersiveTop', 'captionRight', 'landingTrim'],
+        ranges: ['landingTrimHeight', 'captionRightInset'] },
+      { id: 'sidebar', title: 'compactSidebarTitle',
+        fields: [],
+        ranges: ['workspaceRowHeight', 'sidebarNavRowHeight', 'sidebarSessionRowHeight', 'sidebarSectionGap'] },
+      { id: 'fonts', title: 'compactFontsTitle',
+        fields: [],
+        ranges: ['sidebarNavFontSize', 'sidebarSectionFontSize', 'sidebarWorkspaceFontSize', 'sidebarSessionFontSize'] },
+    ];
+    /** Shown in the disclosure label (“Show details (13)”) and checked by the tests. */
+    const COMPACT_DETAIL_COUNT = COMPACT_DETAILS.reduce((count, group) => count + group.fields.length + group.ranges.length, 0);
+    /** The one numeric setting shown outside the compact card. */
+    const BRIGHTNESS_RANGE_KEY = 'sceneBrightnessLight';
+
+    /**
+     * Quick setup presets — the two sets of values offered in the header of
+     * the compact-mode card. Each preset covers ONLY that card's own rows
+     * (the same keys as COMPACT_DETAILS), so the preset and the visible card
+     * can never drift apart:
+     *   compact — the compact defaults since 0.1.7: Edge-to-edge top and the
+     *             right-aligned menu on (inset 146), the new-session lace trim
+     *             on the conversation page at 65 px, banner 30 px, navigation
+     *             and conversation rows 24 px, section gap −5 px, the font
+     *             groups 13 px.
+     *   native  — “Non-compact (native)”: the skin's / DSH's own values —
+     *             banner 54 px, both rows 32 px, gap 0, fonts 14/15/15/13 px,
+     *             landing trim off (the native gold damask on the conversation
+     *             page), trim height 56 px; the top-bar switches keep the
+     *             values the card's defaults give them (on, inset 146).
+     * The whale-maid figure switches, light background brightness and the
+     * compatibility switches are NOT part of either preset: they are other
+     * cards' settings and are never previewed or written here.
+     * Keys are compared against the resolved configuration, so a preset's
+     * button highlights (and reports “already”) only when the compact-mode
+     * fields equal it, whatever the other cards currently hold.
      */
     const QUICK_PRESETS = {
       native: {
-        hideLeftMaid: true,
-        hideRightMaid: true,
-        rightMaidGlasses: false,
         immersiveTop: true,
         captionRight: true,
         captionRightInset: 146,
@@ -330,9 +376,6 @@ window.__ModuleLoader__.load({
         sidebarSessionFontSize: SESSION_FONT_NATIVE,
       },
       compact: {
-        hideLeftMaid: true,
-        hideRightMaid: true,
-        rightMaidGlasses: false,
         immersiveTop: true,
         captionRight: true,
         captionRightInset: 146,
@@ -350,11 +393,13 @@ window.__ModuleLoader__.load({
     };
     /** Every setting key, in page order (switches first, then numeric sliders). */
     const PRESET_KEYS = FIELDS.map((field) => field.key).concat(RANGES.map((range) => range.key));
-    /** Whether a resolved configuration already equals one quick-setup preset. */
+    /** Whether a resolved configuration's compact-mode fields already equal one quick-setup preset. */
     function matchesPreset(value, preset) {
       const v = value && typeof value === 'object' ? value : {};
       const has = (key) => Object.prototype.hasOwnProperty.call(preset, key);
       for (const field of FIELDS) {
+        // Only the switches the preset actually lists are compared; the
+        // figure switches and the compatibility switches are other cards.
         if (!has(field.key)) continue;
         if ((v[field.key] === true) !== (preset[field.key] === true)) return false;
       }
@@ -368,10 +413,11 @@ window.__ModuleLoader__.load({
       return true;
     }
     /**
-     * The path operations one quick-setup click submits: `set` every one of
-     * the 16 layout fields to the preset's value (compact = the install
-     * default, native = the skin / DSH sizes). Brightness and the pin-button
-     * switch are not touched by either preset. All ops go in ONE atomic
+     * The path operations one quick-setup click submits: `set` each field the
+     * preset lists to the preset's value (compact = the compact defaults,
+     * native = the skin / DSH sizes). That is exactly the compact-mode card.
+     * The figure switches, the brightness slider and the compatibility
+     * switches are never part of a preset. All ops go in ONE atomic
      * `configForms.mutate` call.
      */
     function presetOps(name) {
@@ -443,8 +489,23 @@ window.__ModuleLoader__.load({
     const PAGE_CSS = `
 .wmh-root{display:flex;flex-direction:column;gap:12px;min-width:0;color:var(--dsw-alias-label-primary);font:inherit;}
 .wmh-intro{margin:0;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.6;}
-.wmh-list{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg,12px);background:var(--dsw-alias-bg-layer-1);}
-.wmh-quick{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg,12px);background:var(--dsw-alias-bg-layer-1);}
+.wmh-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg,12px);background:var(--dsw-alias-bg-layer-1);}
+.wmh-list{display:flex;flex-direction:column;min-width:0;}
+.wmh-group-head{display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px 16px;}
+.wmh-group-head+.wmh-list{border-top:1px solid var(--dsw-alias-border-l2);}
+.wmh-group-title{margin:0;font-size:14px;font-weight:700;line-height:1.5;color:var(--dsw-alias-label-primary);}
+.wmh-quick{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding:14px 16px;}
+.wmh-disclosure{border-top:1px solid var(--dsw-alias-border-l2);}
+.wmh-toggle{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:10px 16px;border:0;border-radius:0;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;font-weight:600;line-height:1.5;text-align:left;cursor:pointer;}
+.wmh-toggle:hover{background:var(--dsw-alias-interactive-bg-hover);}
+.wmh-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px;}
+.wmh-chevron{flex:none;width:7px;height:7px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:rotate(-45deg);opacity:.7;transition:transform .15s ease;}
+.wmh-toggle[aria-expanded="true"] .wmh-chevron{transform:rotate(45deg);}
+.wmh-details{display:flex;flex-direction:column;min-width:0;}
+.wmh-details[hidden]{display:none;}
+.wmh-subgroup{display:flex;flex-direction:column;min-width:0;}
+.wmh-subgroup+.wmh-subgroup{border-top:1px solid var(--dsw-alias-border-l2);}
+.wmh-subhead{margin:0;padding:12px 16px 0;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:.03em;color:var(--dsw-alias-label-secondary);}
 .wmh-quick-buttons{display:inline-flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap;}
 .wmh-quick-btn{flex:none;margin:0;padding:6px 14px;border:1px solid var(--dsw-alias-border-l3,#8885);border-radius:var(--dsw-radius-sm,6px);background:var(--dsw-alias-bg-layer-2,transparent);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;font-weight:600;line-height:1.5;cursor:pointer;white-space:nowrap;}
 .wmh-quick-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);}
@@ -483,7 +544,8 @@ window.__ModuleLoader__.load({
 .wmh-note{color:var(--dsw-alias-label-secondary);}
 .wmh-ok{color:var(--dsw-alias-state-success-primary);}
 .wmh-error{color:var(--dsw-alias-state-error-primary);}
-@media (max-width:520px){.wmh-row{padding:12px;}}
+@media (max-width:520px){.wmh-row{padding:12px;}.wmh-group-head,.wmh-quick{padding:12px;}.wmh-toggle{padding:10px 12px;}.wmh-subhead{padding:12px 12px 0;}}
+@media (prefers-reduced-motion:reduce){.wmh-chevron{transition:none;}}
 `;
 
     /* ---------- Maid Atelier figure ownership ---------- */
@@ -927,6 +989,174 @@ window.__ModuleLoader__.load({
         + `${OFF}:focus-visible{opacity:1 !important;}`;
     }
 
+    /**
+     * Compatibility polish for the optional dsh-ui-usage-billing plugin
+     * (@kenz1117/dsh-ui-usage-billing): its sidebar usage card, the icon forms
+     * it uses when the sidebar is collapsed, and the detail popover it portals
+     * to <body> on hover.
+     *
+     * That plugin paints the card from its own `--ds-*` palette, declared on
+     * the element that carries the `dsh-billing-root` class. The palette is
+     * light by default (white card, dark ink, blue icons), which stands out as
+     * a white block on the Maid Atelier's deep-blue sidebar. While the switch
+     * is on and the skin is active, this stylesheet only re-declares those
+     * colours on the billing elements themselves. The card has two states:
+     *   at rest    fully transparent — background, border, inset ring, top
+     *              hairline and drop shadow are all turned off, so only the
+     *              ivory number, old-gold label and warm-gold gauge and bars
+     *              remain, as if written straight onto the navy sidebar and
+     *              fading into the night;
+     *   hover /    the deep-blue gradient `linear-gradient(145deg,#2c4484bd,
+     *   focus      #08173beb)` surfaces together with a warm-gold hairline
+     *              frame `#f4daa4`, an inset dark ring `#050f2d` and a faint
+     *              gold glow with a soft drop shadow, and fades back out to
+     *              fully transparent when the pointer leaves or focus moves
+     *              away. Both directions share one quick transition (0.14 s,
+     *              no delay). The reveal is driven directly by the pointer /
+     *              focus (CSS `:hover` / `:focus-visible` plus a capture-phase
+     *              listener setting `data-wmh-card-hot` on the card and
+     *              `data-wmh-icon-hot` on the icon forms), never by the
+     *              billing plugin's popover state: that plugin waits 120 ms
+     *              before hiding its popover, so following it would leave the
+     *              frame hanging after the pointer has already left the card.
+     *   icon forms  transparent at rest, warm-gold glyph; hover / focus brings
+     *              the navy fill `#14244f`, a warm-gold frame and a soft shadow
+     *   popover    near-opaque navy glass (`#0f1e49f2`) with an antique-gold
+     *              hairline, ivory values, old-gold labels, mint / gold / rose
+     *              accents (it only appears on hover, so it keeps its frame)
+     * Values are duplicated for the dark theme by selector specificity, so the
+     * look is the same on both themes. Only colours, radii and shadows are
+     * touched: the card's geometry, numbers, click target, the compact/squeezed
+     * container behaviour of the billing plugin, and the dashboard modal plus
+     * settings page it opens are all left to that plugin. Budget alerts keep
+     * working: the over-budget number and pulsing border read --ds-red, which
+     * is re-pointed to a brighter rose so it stays legible on the navy, and
+     * the popover's warning inks follow. Nothing in the billing plugin is
+     * modified, and without the Maid Atelier skin no rule is emitted.
+     */
+    function billingCardBlendCss(value) {
+      const v = value && typeof value === 'object' ? value : {};
+      if (v.billingCardBlend !== true) return '';
+      const B = 'html body[data-dsh-maid-atelier]';
+      // [data-tone] is repeated so these declarations out-rank the billing
+      // plugin's own light/dark tone rules (which set --ds-blue per tone).
+      const CARD = `${B} [data-testid="billing-trigger"][data-tone]`;
+      // The billing plugin strips the card's box at container width <= 210px
+      // (squeezed full mode). Repeat that here so our box declarations do not
+      // bring the frame back when the plugin itself has removed it.
+      const SQUEEZED = `@container KFXqYa_billing-trigger (width<=210px){${CARD}{box-shadow:none;background:transparent;border:none;border-radius:12px;padding:7px 8px;}}`;
+      // Icon-only forms: shared trigger (full mode squeezed to icon) and rail button.
+      const ICON = `${B} :is([data-testid="billing-trigger-shared"],[data-testid="billing-rail-button"])[data-tone]`;
+      // The hover popover is a portal appended to <body>, still carrying the skin body attribute.
+      const POP = `${B} [data-testid="billing-trigger-pop"]`;
+      const GOLD = '#e8c57e';
+      // Rest: no fill, no border, no ring, no top hairline, no shadow — only
+      // the text and glyphs, as if written on the sidebar itself.
+      // Hover / keyboard focus: the navy gradient backdrop surfaces together
+      // with the warm-gold frame, an inset dark ring and a faint gold glow.
+      // The gradient stops are painted as `rgb(44 68 132 / alpha)` and
+      // `rgb(8 23 59 / alpha)`, with the two alphas held in registered
+      // `@property` <number>s (0 at rest, 0.741 / 0.922 when shown) so the
+      // gradient fades smoothly even though gradients themselves are not
+      // interpolable. Where `@property` is unsupported the alphas still work
+      // as plain variables, only without the transition.
+      const FADE = '@property --wmh-card-a1{syntax:"<number>";inherits:false;initial-value:0;}'
+        + '@property --wmh-card-a2{syntax:"<number>";inherits:false;initial-value:0;}';
+      const CARD_CSS = FADE + `${CARD}{`
+        + `--wmh-card-a1:0;`
+        + `--wmh-card-a2:0;`
+        + `--ds-border:#0000;`
+        + `--ds-border-strong:#0000;`
+        + `--ds-blue:${GOLD};`
+        + `--ds-red:#ff9aa3;`
+        + `--ds-amber:#f0be7a;`
+        + `--ds-t-1:#f6ecd6;`
+        + `--ds-t-2:#d6dcec;`
+        + `--ds-t-3:#dfc998;`
+        + `--ds-t-4:#a9b6d2;`
+        + `--dsb:#0d1b44;`
+        + `--dsb-2:#14244f;`
+        + `--dsb-3:#243767;`
+        + `--ds-hi-top:#0000;`
+        + `--ds-card-shadow:0 0 0 #0000;`
+        + `background:linear-gradient(145deg,rgb(44 68 132 / var(--wmh-card-a1)),rgb(8 23 59 / var(--wmh-card-a2)));`
+        + `border-color:#0000;`
+        + `box-shadow:0 0 0 #0000;`
+        + `color:#f6ecd6;`
+        + `transition:--wmh-card-a1 .14s ease,--wmh-card-a2 .14s ease,border-color .14s ease,box-shadow .14s ease,transform var(--ds-t-fast);`
+        + `}`
+        // "Pointing at it" = CSS :hover / :focus-visible, OR the transient
+        // `data-wmh-card-hot` attribute that mountHider's capture-phase
+        // pointer / focus listener puts on the hovered card. Both are driven
+        // by the pointer itself and drop the instant it leaves the card — the
+        // billing plugin's popover state is deliberately NOT used as a
+        // trigger: that plugin keeps its popover up for a 120 ms leave delay
+        // (plus its own fade-out), which made the frame appear to "stick".
+        + `${CARD}:hover,${CARD}:focus-visible,${CARD}[data-wmh-card-hot]{`
+        + `--wmh-card-a1:.741;`
+        + `--wmh-card-a2:.922;`
+        + `border-color:#f4daa4d9;`
+        + `box-shadow:inset 0 0 0 2px #050f2dad,0 0 0 2px #e1bf7c1f,0 6px 16px #01071852;`
+        + `}`
+        // Keep the plugin's neutral tone (no usage) a muted grey glyph, not gold.
+        + `${CARD}[data-tone="neutral"]{--ds-blue:var(--ds-t-2);--ds-t-2:#d6dcec;}`
+        // The billing plugin plays a 0.9 s left-to-right glint on its ::after
+        // pseudo-element whenever the card is hovered or focus-visible
+        // (@keyframes KFXqYa_triggerScan moves it from translate(-110%) to
+        // 110%). With --ds-blue re-pointed to warm gold on a dark card that
+        // sweep shows up as a gold streak, which the user asked to remove.
+        // It is turned off here, only under this switch and the skin. The
+        // selector repeats [data-tone] to out-rank the plugin's own
+        // `.KFXqYa_trigger:hover:after` rule; !important on animation and on
+        // the hidden resting state keeps it off even if that rule changes.
+        + `${CARD}::after{content:none !important;display:none !important;animation:none !important;background:none !important;}`
+        + SQUEEZED;
+      // Icon forms (rail button in compact mode, shared icon when the full card
+      // is squeezed): transparent at rest like the card; on hover / focus the
+      // navy fill (#14244f), warm-gold frame and a soft shadow appear.
+      const ICON_CSS = `${ICON}{`
+        + `--ds-border:#0000;`
+        + `--ds-blue:${GOLD};`
+        + `--ds-t-2:#e3d2a8;`
+        + `--dsb-2:#0000;`
+        + `background:transparent;`
+        + `border-color:#0000;`
+        + `box-shadow:0 0 0 #0000;`
+        + `transition:background .14s ease,border-color .14s ease,box-shadow .14s ease,color var(--ds-t-fast);`
+        + `}`
+        + `${ICON}:hover,${ICON}:focus-visible,${ICON}[data-wmh-icon-hot]{`
+        + `background:#14244f;`
+        + `--dsb-2:#14244f;`
+        + `border-color:#f4daa4d9;`
+        + `box-shadow:0 4px 12px #0107184d;`
+        + `}`
+        // neutral tone preference: keep a calm silver glyph, not gold
+        + `${ICON}[data-tone="neutral"]{--ds-blue:#cfd8ea;--ds-t-2:#d6dcec;}`;
+      const POP_CSS = `${POP}{`
+        + `--ds-blue:${GOLD};`
+        + `--ds-cyan:#f0e3c0;`
+        + `--ds-green:#8fe3b4;`
+        + `--ds-amber:#f0be7a;`
+        + `--ds-red:#ff9aa3;`
+        + `--ds-violet:#cbb4ff;`
+        + `--ds-t-1:#f6ecd6;`
+        + `--ds-t-2:#d6dcec;`
+        + `--ds-t-3:#dfc998;`
+        + `--ds-t-4:#a9b6d2;`
+        + `--ds-border:#e1bf7c59;`
+        + `--ds-border-strong:#e8c884d9;`
+        + `--dsb:#0d1b44;`
+        + `--dsb-2:#132350;`
+        + `--dsb-3:#243767;`
+        + `--dsb-glass-strong:#0f1e49f2;`
+        + `--ds-shadow-2:0 18px 48px #010718a6,0 4px 14px #01071866;`
+        + `color:#e9dfc6;`
+        + `border-radius:12px;`
+        + `border-color:transparent;`
+        + `}`;
+      return CARD_CSS + ICON_CSS + POP_CSS;
+    }
+
     function hidingCss(value) {
       // Keep each figure's box in layout (no display:none): the skin measures
       // both boxes to decide spacing and model-mode slides. Turning a figure
@@ -977,6 +1207,8 @@ window.__ModuleLoader__.load({
       css += landingTrimCss(v);
       // Compatibility polish for the optional dsh-always-on-top pin button.
       css += pinButtonCss(v);
+      // Compatibility polish for the optional dsh-ui-usage-billing sidebar card.
+      css += billingCardBlendCss(v);
       return css;
     }
 
@@ -985,6 +1217,106 @@ window.__ModuleLoader__.load({
      * @returns disposer restoring the untouched page.
      */
     function mountHider(form) {
+      // Billing-card hover tracking (see addBillingHoverTracking). The card's
+      // hover surface must follow the pointer, not the billing plugin's
+      // popover: the plugin waits 120 ms before hiding that popover, and
+      // mirroring its aria-hidden state left the gold frame hanging after the
+      // pointer had already left the card. The attributes set here are only
+      // read by billingCardBlendCss's `[data-wmh-card-hot]` /
+      // `[data-wmh-icon-hot]` rules, so they do nothing while the switch is off.
+      const CARD_SEL = '[data-testid="billing-trigger"][data-tone]';
+      const ICON_SEL = '[data-testid="billing-trigger-shared"][data-tone],[data-testid="billing-rail-button"][data-tone]';
+      const HOT = { card: 'wmhCardHot', icon: 'wmhIconHot' };
+      // Two independent sources (pointer, keyboard focus); the card shows its
+      // hover surface while either one is inside it. Keeping them apart means
+      // a Tab press elsewhere never dims a card the pointer is still over.
+      let pointerCard = null;
+      let pointerIcon = null;
+      let focusCard = null;
+      let focusIcon = null;
+      let shownCard = null;
+      let shownIcon = null;
+      const sync = () => {
+        const card = focusCard || pointerCard;
+        const icon = card ? null : (focusIcon || pointerIcon);
+        if (card !== shownCard) {
+          if (shownCard) delete shownCard.dataset[HOT.card];
+          shownCard = card;
+          if (shownCard) shownCard.dataset[HOT.card] = '';
+        }
+        if (icon !== shownIcon) {
+          if (shownIcon) delete shownIcon.dataset[HOT.icon];
+          shownIcon = icon;
+          if (shownIcon) shownIcon.dataset[HOT.icon] = '';
+        }
+      };
+      const onPointer = (event) => {
+        const t = event.target;
+        if (!t || typeof t.closest !== 'function') return;
+        pointerCard = t.closest(CARD_SEL);
+        pointerIcon = pointerCard ? null : t.closest(ICON_SEL);
+        sync();
+      };
+      // pointerout also fires while the pointer just crosses from one child of
+      // the card to another; only a move that leaves the hot element (or the
+      // window, relatedTarget == null) should clear the pointer source.
+      const onPointerOut = (event) => {
+        const next = event.relatedTarget;
+        if (pointerCard && next && pointerCard.contains(next)) return;
+        if (pointerIcon && next && pointerIcon.contains(next)) return;
+        // The billing plugin re-renders the card on hover (React may replace
+        // the hovered node), and the browser then reports a pointerout /
+        // mouseout for the removed node — with a null or detached
+        // relatedTarget — even though the pointer never moved. Re-check what
+        // is really under the pointer and keep following it there.
+        const under = typeof event.clientX === 'number' && typeof document.elementFromPoint === 'function'
+          ? document.elementFromPoint(event.clientX, event.clientY)
+          : null;
+        if (under && typeof under.closest === 'function') {
+          const inside = under.closest(CARD_SEL) || under.closest(ICON_SEL);
+          if (inside) {
+            pointerCard = inside.closest(CARD_SEL);
+            pointerIcon = pointerCard ? null : inside;
+            sync();
+            return;
+          }
+        }
+        pointerCard = null;
+        pointerIcon = null;
+        sync();
+      };
+      const onPointerGone = () => {
+        pointerCard = null;
+        pointerIcon = null;
+        focusCard = null;
+        focusIcon = null;
+        sync();
+      };
+      const onFocusIn = (event) => {
+        const t = event.target;
+        if (!t || typeof t.closest !== 'function') return;
+        focusCard = t.closest(CARD_SEL);
+        focusIcon = focusCard ? null : t.closest(ICON_SEL);
+        sync();
+      };
+      const onFocusOut = (event) => {
+        // focus moved to another element inside the same card: keep it hot
+        const next = event.relatedTarget;
+        if (focusCard && next && focusCard.contains(next)) return;
+        if (focusIcon && next && focusIcon.contains(next)) return;
+        focusCard = null;
+        focusIcon = null;
+        sync();
+      };
+      // Registering the listeners must never be able to take the whole plugin
+      // down: on the off-chance that any of it is unavailable, skip the
+      // tracking (CSS :hover / :focus-visible still work) instead of throwing.
+      let stop = () => { };
+      try {
+        stop = addBillingHoverTracking({ onPointer, onPointerOut, onPointerGone, onFocusIn, onFocusOut });
+      } catch (error) {
+        stop = () => { };
+      }
       const style = document.createElement('style');
       style.id = STYLE_ID;
       style.dataset.plugin = ENTRY_ID;
@@ -998,13 +1330,69 @@ window.__ModuleLoader__.load({
       const onDraft = () => paint(form.getSnapshot());
       draftListeners.add(onDraft);
       return () => {
+        stop();
+        pointerCard = null;
+        pointerIcon = null;
+        focusCard = null;
+        focusIcon = null;
+        sync();
         draftListeners.delete(onDraft);
         unsubscribe();
         style.remove();
       };
     }
 
+    /**
+     * Capture-phase pointer / focus listeners for the billing card's hover
+     * surface. pointerover / pointerout bubble and are also fired for touch
+     * and pen; pointerleave on the card is not cancellable by child elements
+     * the way mouseleave can be, and pointercancel covers touch interruptions.
+     * keyboard focus fires focusin / focusout with a relatedTarget.
+     * @returns disposer removing every listener.
+     */
+    function addBillingHoverTracking(handlers) {
+      const doc = document;
+      doc.addEventListener('pointerover', handlers.onPointer, true);
+      doc.addEventListener('pointerdown', handlers.onPointer, true);
+      doc.addEventListener('pointerout', handlers.onPointerOut, true);
+      doc.addEventListener('pointercancel', handlers.onPointerGone, true);
+      // Mouse fallbacks: real pointers always fire the pointer events above,
+      // but scripted / synthetic hover (window-directed mouse messages, some
+      // automation harnesses) can deliver only the classic mouse events.
+      doc.addEventListener('mouseover', handlers.onPointer, true);
+      doc.addEventListener('mouseout', handlers.onPointerOut, true);
+      doc.addEventListener('focusin', handlers.onFocusIn, true);
+      doc.addEventListener('focusout', handlers.onFocusOut, true);
+      const win = doc.defaultView;
+      const onBlur = () => handlers.onPointerGone();
+      if (win) win.addEventListener('blur', onBlur);
+      return () => {
+        doc.removeEventListener('pointerover', handlers.onPointer, true);
+        doc.removeEventListener('pointerdown', handlers.onPointer, true);
+        doc.removeEventListener('pointerout', handlers.onPointerOut, true);
+        doc.removeEventListener('pointercancel', handlers.onPointerGone, true);
+        doc.removeEventListener('mouseover', handlers.onPointer, true);
+        doc.removeEventListener('mouseout', handlers.onPointerOut, true);
+        doc.removeEventListener('focusin', handlers.onFocusIn, true);
+        doc.removeEventListener('focusout', handlers.onFocusOut, true);
+        if (win) win.removeEventListener('blur', onBlur);
+      };
+    }
+
     /* ---------- configuration page ---------- */
+
+    /**
+     * Disclosure preference for the compact-mode details. Purely local UI
+     * state: it never touches the plugin configuration. First visit is
+     * collapsed; afterwards the last choice is remembered.
+     */
+    const DETAILS_STORE_KEY = 'dsh-whalemaid-hider:compact-details-open';
+    function readDetailsOpen() {
+      try { return window.localStorage.getItem(DETAILS_STORE_KEY) === '1'; } catch (error) { return false; }
+    }
+    function writeDetailsOpen(open) {
+      try { window.localStorage.setItem(DETAILS_STORE_KEY, open ? '1' : '0'); } catch (error) { /* preference not remembered; the toggle still works */ }
+    }
 
     function apply(ctx) {
       ctx.effect(
@@ -1021,6 +1409,7 @@ window.__ModuleLoader__.load({
         const snapshot = React.useSyncExternalStore(subscribeForm, getFormSnapshot, getFormSnapshot);
         const [pending, setPending] = React.useState(null);
         const [notice, setNotice] = React.useState(null);
+        const [detailsOpen, setDetailsOpen] = React.useState(readDetailsOpen);
         const queueRef = React.useRef([]);
         const busyRef = React.useRef(false);
         const runningRef = React.useRef(null);
@@ -1095,14 +1484,18 @@ window.__ModuleLoader__.load({
          * Drop the drafts a quick-setup click published, except any field
          * that already has a newer single-field save queued behind it (the
          * user moved a slider while the quick write was still in flight).
+         * Only the keys the preset actually lists (the compact-mode fields)
+         * are considered, so a draft on any other card is never touched.
          * Fields without a draft simply show the accepted configuration.
          */
         const clearPresetDrafts = (name) => {
           const preset = QUICK_PRESETS[name];
           for (const field of FIELDS) {
+            if (!Object.prototype.hasOwnProperty.call(preset, field.key)) continue;
             if (!queuedForKey(field.key) && liveDrafts.values[field.key] === (preset[field.key] === true)) publishDraft(field.key, undefined);
           }
           for (const range of RANGES) {
+            if (!Object.prototype.hasOwnProperty.call(preset, range.key)) continue;
             if (!queuedForKey(range.key) && liveDrafts.values[range.key] === preset[range.key]) publishDraft(range.key, undefined);
           }
         };
@@ -1110,9 +1503,11 @@ window.__ModuleLoader__.load({
          * Apply one quick-setup preset as ONE atomic multi-field mutation
          * (`configForms.mutate`: ordered path ops in a single revision-fenced
          * write) and preview it immediately with the same draft mechanism the
-         * sliders use. Both presets write all 16 layout fields with `set`;
-         * `sceneBrightnessLight` and `pinButtonVisible` are not part of a
-         * preset, so they are neither previewed nor written here.
+         * sliders use. Both presets write only the compact-mode fields with
+         * `set`; the whale-maid figure switches (`hideLeftMaid`,
+         * `hideRightMaid`, `rightMaidGlasses`), `sceneBrightnessLight`,
+         * `billingCardBlend` and `pinButtonVisible` are not part of a preset,
+         * so they are neither previewed nor written here.
          */
         const quickPreset = (name) => {
           if (!writable) return;
@@ -1190,7 +1585,7 @@ window.__ModuleLoader__.load({
           children.push(h('p', { key: 'unavailable', className: 'wmh-error', role: 'status' }, t('unavailable')));
         } else {
           if (!snapshot.writable) children.push(h('p', { key: 'readonly', className: 'wmh-note', role: 'status' }, t('readOnly')));
-          // Quick setup: two one-click presets in their own card, above the list.
+          // The compact card: two one-click presets in its header (always visible) and a disclosure for its 13 detail rows.
           const running = runningRef.current;
           const quickName = running && running.kind === 'quick' ? running.name
             : (queueRef.current.find((op) => op.kind === 'quick') || {}).name || null;
@@ -1216,13 +1611,6 @@ window.__ModuleLoader__.load({
             'aria-describedby': 'wmh-quick-desc',
             onClick: () => quickPreset(name),
           }, t(labelKey));
-          children.push(h('div', { key: 'quick', className: 'wmh-quick', role: 'group', 'aria-labelledby': 'wmh-quick-title' },
-            h('span', { className: 'wmh-text' },
-              h('span', { className: 'wmh-title', id: 'wmh-quick-title' }, t('quickTitle')),
-              h('span', { className: 'wmh-desc', id: 'wmh-quick-desc' }, t('quickDesc'))),
-            h('span', { className: 'wmh-quick-buttons' },
-              quickButton('native', 'quickNative', 'quickNativeTip', 'quickNativeAlready', atNative),
-              quickButton('compact', 'quickCompact', 'quickCompactTip', 'quickCompactAlready', atCompact))));
           const shownSwitch = (field) => (liveDrafts.values[field.key] === undefined ? value[field.key] === true : liveDrafts.values[field.key] === true);
           const switchRow = (field) => {
             const text = h('span', { className: 'wmh-text' },
@@ -1243,11 +1631,8 @@ window.__ModuleLoader__.load({
             const control = h('span', { className: 'wmh-control' }, saving, toggle);
             return h('label', { key: field.key, className: 'wmh-row' }, text, control);
           };
-          // Page order: the main switches, then every numeric slider (the
-          // light-theme brightness slider is second-to-last there), then the
-          // tail switch — the pin-button compatibility switch is the very last row.
-          const rows = FIELDS.filter((field) => field.tail !== true).map(switchRow);
-          for (const setting of RANGES) {
+          // One slider row: description, range slider, − / number / + stepper and “Restore native”.
+          const rangeRow = (setting) => {
             const shown = liveDrafts.values[setting.key] === undefined ? accepted[setting.key] : liveDrafts.values[setting.key];
             const saving = pending === setting.key
               ? h('span', { className: 'wmh-saving', 'aria-hidden': true }, t('saving'))
@@ -1343,7 +1728,7 @@ window.__ModuleLoader__.load({
                 enqueue(setting.key, defaultShown);
               },
             }, t('reset'));
-            rows.push(h('div', { key: setting.key, className: 'wmh-row' },
+            return h('div', { key: setting.key, className: 'wmh-row' },
               h('span', { className: 'wmh-text' },
                 h('span', { className: 'wmh-title' }, t(setting.title)),
                 h('span', { className: 'wmh-desc' }, t(setting.desc))),
@@ -1356,10 +1741,74 @@ window.__ModuleLoader__.load({
                       number,
                       h('span', { className: 'wmh-unit', 'aria-hidden': true }, setting.unit)),
                     plus)),
-                reset)));
-          }
-          for (const field of FIELDS.filter((field) => field.tail === true)) rows.push(switchRow(field));
-          children.push(h('div', { key: 'list', className: 'wmh-list' }, rows));
+                reset));
+          };
+          const fieldByKey = (key) => FIELDS.find((field) => field.key === key);
+          const rangeByKey = (key) => RANGES.find((range) => range.key === key);
+          const toggleDetails = () => {
+            const next = !detailsOpen;
+            setDetailsOpen(next);
+            writeDetailsOpen(next);
+          };
+          const toggleLabel = detailsOpen
+            ? t('detailsHide')
+            : t('detailsShow').replace('{count}', String(COMPACT_DETAIL_COUNT));
+
+          // ---- Card 1 · whale-maid figures: the three independent switches.
+          children.push(h('section', { key: 'figures', className: 'wmh-card', 'data-wmh-group': 'figures', 'aria-labelledby': 'wmh-figures-title' },
+            h('div', { className: 'wmh-group-head' },
+              h('h3', { className: 'wmh-group-title', id: 'wmh-figures-title' }, t('figuresGroupTitle'))),
+            h('div', { className: 'wmh-list' }, FIELDS.filter((field) => field.group === 'figures').map(switchRow))));
+
+          // ---- The compact-mode card (the only place that uses the longer
+          // card title). The header holds the
+          // preset buttons and is always visible; the 13 detail rows below it
+          // are collapsed on first use and open from the disclosure button.
+          const detailGroups = COMPACT_DETAILS.map((group) => h('div', {
+            key: group.id,
+            className: 'wmh-subgroup',
+            role: 'group',
+            'aria-labelledby': `wmh-compact-${group.id}-title`,
+          },
+            h('h4', { className: 'wmh-subhead', id: `wmh-compact-${group.id}-title` }, t(group.title)),
+            h('div', { className: 'wmh-list' },
+              group.fields.map((key) => switchRow(fieldByKey(key)))
+                .concat(group.ranges.map((key) => rangeRow(rangeByKey(key)))))));
+          children.push(h('section', { key: 'compact', className: 'wmh-card', 'data-wmh-group': 'compact', 'aria-labelledby': 'wmh-quick-title' },
+            h('div', { className: 'wmh-quick', role: 'group', 'aria-labelledby': 'wmh-quick-title' },
+              h('span', { className: 'wmh-text' },
+                h('h3', { className: 'wmh-group-title', id: 'wmh-quick-title' }, t('quickTitle')),
+                h('span', { className: 'wmh-desc', id: 'wmh-quick-desc' }, t('quickDesc'))),
+              h('span', { className: 'wmh-quick-buttons' },
+                quickButton('native', 'quickNative', 'quickNativeTip', 'quickNativeAlready', atNative),
+                quickButton('compact', 'quickCompact', 'quickCompactTip', 'quickCompactAlready', atCompact))),
+            h('div', { className: 'wmh-disclosure' },
+              h('button', {
+                type: 'button',
+                className: 'wmh-toggle',
+                id: 'wmh-compact-toggle',
+                'data-wmh-toggle': 'compact-details',
+                'aria-expanded': detailsOpen ? 'true' : 'false',
+                'aria-controls': 'wmh-compact-details',
+                onClick: toggleDetails,
+              },
+                h('span', { className: 'wmh-chevron', 'aria-hidden': 'true' }),
+                h('span', { 'data-wmh-toggle-label': '' }, toggleLabel))),
+            h('div', { key: 'details', id: 'wmh-compact-details', className: 'wmh-details', role: 'region', 'aria-labelledby': 'wmh-quick-title', hidden: !detailsOpen },
+              detailsOpen ? detailGroups : null)));
+
+          // ---- Card 3 · light background brightness: one slider, alone, between
+          // the compact card and the compatibility card. No preset writes it.
+          children.push(h('section', { key: 'brightness', className: 'wmh-card', 'data-wmh-group': 'brightness', 'aria-label': t('brightnessTitle') },
+            h('div', { className: 'wmh-list' }, rangeRow(rangeByKey(BRIGHTNESS_RANGE_KEY)))));
+
+          // ---- Card 4 · compatibility with other plugins: pin button first,
+          // billing card last; each title names its full package.
+          children.push(h('section', { key: 'compat', className: 'wmh-card', 'data-wmh-group': 'compat', 'aria-labelledby': 'wmh-compat-title' },
+            h('div', { className: 'wmh-group-head' },
+              h('h3', { className: 'wmh-group-title', id: 'wmh-compat-title' }, t('compatGroupTitle')),
+              h('span', { className: 'wmh-desc' }, t('compatGroupDesc'))),
+            h('div', { className: 'wmh-list' }, FIELDS.filter((field) => field.group === 'compat').map(switchRow))));
         }
         if (notice !== null) {
           children.push(h('p', { key: 'notice', className: notice.kind === 'error' ? 'wmh-error' : 'wmh-ok', role: 'status', 'aria-live': 'polite' }, notice.text));

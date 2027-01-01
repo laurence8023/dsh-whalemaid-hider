@@ -1,5 +1,83 @@
 # Whale maid figure hider & small-screen compact mode
 
-This plugin is for the Maid Atelier skin: it hides the two whale-maid figures the skin shows on the left and right of conversations, switches the right whale maid between her regular and glasses artwork, and adjusts the sidebar workspace banner height, sidebar navigation row height, conversation list row height, sidebar section spacing and four independent font sizes (navigation labels, the Workspaces heading, workspace names, conversation names). It also right-aligns the 应用 / 编辑 caption menu with an adjustable distance from the window’s right edge, exposes the light-theme background brightness, improves the visibility of the dsh-always-on-top pin button while unpinned, and holds the thin upper gold hairline steady when the landing lace is used. The plugin’s display name is “Whale maid figure hider & small-screen compact mode” (Chinese: “鲸鱼娘立绘隐藏及小屏紧凑模式”). **A fresh install is compact mode (default):** hide-left and hide-right on, glasses on the right off, Edge-to-edge top and the right-aligned menu on, and the new-session landing trim kept on the conversation page on. The workspace banner height defaults to 30 px (range 22–54 px), the sidebar navigation row height to 24 px (24–48 px), the conversation list row height to 24 px (24–48 px), the sidebar section spacing to −5 px (−8…+8 px), all four font sizes to 13 px (each 12–18 px), the new-session top trim height to 65 px (56–120 px), the caption menu inset to 146 px (138–480 px), the light background brightness to 80 % (60–100 %), and the pin-button compatibility switch starts on. The native skin / DSH values remain available everywhere: banner 54, navigation row 32, conversation row 32, section spacing 0, font sizes 14/15/15/13, trim height 56, caption inset 146, brightness 80 %, native gold damask on the conversation page. Every slider’s right-hand button is called **Restore native**: it returns that one setting to its native value (not the compact default), is greyed out while the value already equals the native value, previews immediately, saves, and clears any unsaved drag draft; it is also disabled while read-only or while saving. All settings appear directly on this plugin’s page, apply immediately and save to this plugin’s own configuration; no reinstall is needed. Hiding the right side covers both the regular right figure and her glasses variant. With the glasses switch on the right figure uses her glasses artwork, off uses the regular artwork; the plugin’s choice takes precedence over the skin’s own “Glasses for Flash” option, but only acts while the right whale maid would be shown anyway and never forces a figure the skin itself hides. The workspace banner height reuses the skin’s own `--maid-workspace-row-height` variable: smaller is more compact, only workspaces are affected (not conversations), and a value set here overrides the skin manager’s or the skin’s own setting. The navigation row height only affects the expanded sidebar’s `panelRow` items (including the More button): at the native 32 px no override is emitted and DSH stays native; other values (such as the default 24 px) compress the row and scale the “unpin” button, while the collapsed icon rail keeps its native layout. The conversation list row height only affects the conversation rows of the sidebar list (nodes the skin marks `data-maid-session-row`, under workspaces and in the flat list): at the native 32 px no rule is emitted; other values (such as the default 24 px) set only those rows’ `height` (the skin pins them at 32 px). Row content stays vertically centred; conversation name size, times, icons and the “Show N more conversations” button are untouched. Section spacing at the native 0 px emits nothing; negative values tighten (each separator loses that many px, never below zero — e.g. −5 or −8 reduce the new-session button margin-bottom 8, new-session row margin-bottom 6, scroll region margin-top 4, scroll grid top row 8, gap between navigation rows 2, navigation-list margin-bottom 8 and the 2 px row before Workspaces accordingly), positive values loosen, and negative margins never occur. The four font sliders are independent: navigation labels only change `panelRow` labels (native 14 px); the Workspaces heading only changes `sectionLabel` inside `[data-sidebar-workspace-header]` (skin 15 px); workspace names only change `[data-maid-workspace-row] [class*=title]` (skin 15 px, nested 14 px, included); conversation names only change `[data-maid-session-row] [class*=title]` (skin 13 px). A group at its native value emits no rule for that group; other values override only their own selector. The brand title (18 px), New session button (skin 16 px), row times / counters (12 px) and the rest are outside these groups and stay as they are; native 22 px row line height is kept, so labels up to 18 px still fit the native 32 px rows. Hiding only targets the figures in the skin’s conversation character stage; the palace backdrop, sidebar chibi ornament, composer and titlebar decorations and all other UI stay as they are. The plugin uses no network and does not read or rewrite the skin’s or any other plugin’s data.
+A small, focused companion for the **Maid Atelier** skin: hide the whale-maid figures beside conversations, switch the right one to glasses, and tighten the sidebar so it fits small screens.
 
-Added in 0.1.7: ① At the top of the settings page, the “Quick setup” card offers two buttons, each submitting its whole set as ONE atomic write (`configForms.mutate`, 16 fields set individually) that applies immediately and saves. **Non-compact (native)** writes the skin / DSH native sizes — figures hidden, glasses off, Edge-to-edge top and right-aligned menu on (menu 146 px from the right), Use the new-session top trim during conversations off (the conversation page returns to the native gold-lined damask, trim height 56 px), banner 54 px, navigation row 32 px, conversation row 32 px, section spacing 0 px, font groups 14/15/15/13 px. **Compact mode (default)** writes the compact set a fresh install resolves to — figures hidden, glasses off, Edge-to-edge top and right-aligned menu on (146 px), Use the new-session top trim during conversations on (trim height 65 px), banner 30 px, navigation row 24 px, conversation row 24 px, section spacing −5 px, all four font groups 13 px. While the page’s configuration equals a preset, that preset’s button is outlined as the current state (right after install it is Compact mode (default)); clicking it again only reports “already …” underneath and writes nothing. Neither button touches “Light background brightness” or “Keep the pin button visible while unpinned”: they are neither previewed nor written and keep the user’s current choice. ② While the caption menu is right-aligned, the “Caption menu distance from right edge” slider (138–480 px, default 146 px = the 138 px window-button zone + 8 px gap, native 146 px) moves it left to avoid buttons other plugins place at the top right; with the dsh-always-on-top pin button present the menu automatically keeps at least 182 px. ③ While Edge-to-edge top is on, the new-session page’s top trim follows the “New-session top trim height” slider (default 65 px, native 56 px); “Use the new-session top trim during conversations” alone decides whether the conversation page switches to the landing lace (on by default since 0.1.7; off → the conversation page keeps the native dark gold-lined damask). ④ “Light background brightness” (`sceneBrightnessLight`, 60–100 %, default 80 %, second-to-last row): overrides the skin’s own `--maid-scene-brightness-light` variable under `body[data-dsh-maid-atelier]`, mirroring the skin’s `filter: brightness()` on `[data-skin-chrome=character-stage]` in the light theme; it does not touch the skin’s files or storage and disappears when the plugin is removed; Restore native returns it to 80 % and neither quick preset touches it. ⑤ “Keep the pin button visible while unpinned” (`pinButtonVisible`, default on, very last row): only while dsh-always-on-top’s `#dsh-always-on-top` is unpinned (no `.is-on` / `.is-busy` / `.is-error`), this plugin’s stylesheet paints its icon in light `#d7def0` at 92 % opacity, fully opaque on hover with a faint tinted tile and fully visible on keyboard focus; pinned, busy and error states keep their original look and none of that plugin’s files are changed; neither quick preset touches it. ⑥ **Thin gold hairline held dim**: the landing lace artwork carries, above its bright gold band, one extra very fine gold hairline that shrinks to about one screen pixel at the native 51 px tile height and flips between bright gold and a dim dark gold depending on the sub-pixel sampling phase (opening or closing the right sidebar shows it; when bright it reads as a second gold line). While Edge-to-edge top or Use the new-session top trim during conversations is active, this plugin paints that pixel zone as a steady dark gold `#46392c` with two background gradient layers on the landing layer (a navy cover first, then the dim line); the bow, bright gold band, white lace, position and height stay as they are, and the dark damask ornament (the conversation page’s native trim when both switches are off) is not affected.
+It only adjusts the few sizes and colours it declares and never modifies the skin itself.
+
+## After installing
+
+You get **compact mode** right away: the figures hidden, banner and row spacing tightened, every font group at 13 px, and the conversation page keeping the new-session bow-and-lace top trim. Every setting lives on this plugin’s page and applies immediately.
+
+The presets “Compact mode (default)” and “Non-compact (native)” act only on the compact-mode card. The figure switches, Light background brightness and the compatibility switches belong to no preset and always keep your own choices.
+
+The page has these cards, top to bottom:
+
+| Card | Contents | State |
+| --- | --- | --- |
+| Whale-maid figures | Switches that hide the figures and pick glasses | Always visible |
+| Small-screen compact mode | Preset buttons + expandable per-setting details | Presets always visible; details collapsed at first |
+| Light background brightness | The brightness slider, in its own card | Always visible |
+| Compatibility with other plugins | Compatibility switches for other plugins | Always visible |
+
+The Show details button at the bottom of the compact-mode card opens the per-setting controls — Caption bar and top trim, Sidebar heights and spacing, and Font sizes. “Hide details” folds them back. Expanding or collapsing only changes what is shown, never a setting, and your last choice is remembered.
+
+To get the skin / DSH look back, you can:
+
+- **One click**: the presets at the top of the compact-mode card — “Compact mode (default)” for the compact set, “Non-compact (native)” for the native sizes. The presets **change only this card** (the groups below); the other cards stay as they are.
+- **One setting**: the “Restore native” button beside each slider puts just that value back to its native size.
+- **Turn it off**: the compatibility switches are independent and never touch these sizes.
+
+## The figures
+
+The switches in the Whale-maid figures card:
+
+| Switch | What it does |
+| --- | --- |
+| Hide the left whale maid | Hides the figure at the lower left of the conversation page |
+| Hide the right whale maid | Hides the lower-right figure, including her glasses form |
+| Show glasses on the right whale maid | Uses her glasses artwork while she is visible; takes precedence over the skin’s own glasses option |
+
+Hiding keeps the layout boxes in place, so spacing and the skin’s own fit calculations stay intact.
+
+## Inside the compact-mode card
+
+Expanded, the details come in these groups.
+
+### Caption bar and top trim
+
+- **Edge-to-edge top**: the sidebar and conversation column start at the very top of the window, with no caption strip above them.
+- **Right-aligned caption menu**: moves the 应用 / 编辑 menus to the top right, left of the window buttons. If another plugin’s buttons sit there, raise “Caption menu distance from right edge” to move the menu further left.
+- **Use the new-session top trim during conversations**: keeps the bow-and-lace ornament on conversation pages instead of switching back to the gold damask; its height is set by “New-session top trim height”.
+
+These switches apply on the Windows desktop window with the Maid Atelier skin. The faint gold hairline above the lace is also held steady and dim so it never looks like a second gold line.
+
+### Sidebar heights and spacing
+
+Workspace banner height, sidebar navigation row height, conversation list row height, section spacing. Only the banner affects workspaces; the others act on the expanded sidebar and leave the collapsed icon rail alone.
+
+### Font sizes
+
+Navigation labels, the “Workspaces” heading, workspace names and conversation names — independent groups.
+
+Every rule in the details only touches its own elements: brand title, buttons, icons and timestamps are left as they are.
+
+## Light background brightness
+
+A card of its own, between the compact-mode card and “Compatibility with other plugins”: light theme only, 60–100 % of the original palace backdrop. It is a personal preference, part of no preset, and switching compact mode never changes it.
+
+## Compatibility with other plugins
+
+The switches in this card name the full package of the plugin they affect. They are independent of the compact-mode presets:
+
+- **`dsh-always-on-top`: keep the pin button visible while unpinned** — brightens the unpinned state of its pin button; pinned, busy and error states are untouched.
+- **`@kenz1117/dsh-ui-usage-billing`: blend its sidebar usage card into the skin** — restyles its “Today’s tokens” card in the deep-blue, warm-gold sidebar look:
+  - transparent at rest, showing only its number and icons;
+  - on hover or focus, a deep-blue backdrop, warm-gold frame and faint gold glow fade in over about 0.14 s;
+  - the plugin’s hover glint sweep is switched off.
+
+Each only overrides colours in this plugin’s own stylesheet, never the other plugin’s files, and does nothing when that plugin is absent or its UI is hidden.
+
+## More
+
+- Settings live in this plugin’s own configuration; disabling it restores everything. No network access, no data collection, no Cordis business events.
+- The full list of switches, defaults and native values lives on the plugin’s settings page and in the bundled README.

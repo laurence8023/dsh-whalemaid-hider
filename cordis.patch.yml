@@ -19,4 +19,5 @@
         sidebarWorkspaceFontSize: 13
         sidebarSessionFontSize: 13
         sceneBrightnessLight: 80
+        billingCardBlend: true
         pinButtonVisible: true
