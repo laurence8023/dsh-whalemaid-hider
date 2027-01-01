@@ -17,6 +17,7 @@
 ### Changed
 
 - **Per-slider button renamed “Restore native”** (恢复原生). Next to every numeric slider it returns that setting’s native skin / DSH value — trim height 56, caption inset 146, banner 54, navigation row 32, conversation row 32, section spacing 0, fonts 14/15/15/13, brightness 80 % — not the compact default. It is disabled while the value already equals the native value, previews immediately, saves through the existing queue, and clears any unsaved drag draft.
+- **Docs: Simplified Chinese is the default introduction.** `README.md` is now the Chinese README (shown first on GitHub and npm); the English text lives in `README.en.md` as the optional English version, linked from the top of the Chinese README. `README.zh.md` is kept as a small link page for old links, the GitHub About description is in Chinese, and `package.json` ships `README.en.md`.
 - **Plugin renamed** to **“鲸鱼娘立绘隐藏及小屏紧凑模式” / “Whale maid figure hider & small-screen compact mode”**; metadata descriptions, package description, READMEs, DETAIL documents and source comments updated. Example names in user-facing copy were generalised to generic descriptions.
 
 ### Fixed

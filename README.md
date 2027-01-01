@@ -1,116 +1,116 @@
 # dsh-whalemaid-hider
 
-[简体中文](README.zh.md)
+[English](README.en.md)
 
-Hides the **two whale-maid figures shown on the left and right of conversations by the Maid Atelier skin** (`@smalltailqwq/dsh-client-ui-skin-maid-atelier`) in DeepSeek Harness, lets the right whale maid switch between her regular and glasses artwork, and adjusts the sidebar: workspace banner height, navigation row height, conversation list row height, section spacing, and four independent font sizes (navigation labels, the Workspaces heading, workspace names, conversation names). It is a narrow tool for that skin, not a general UI manager.
+隐藏 **深海女仆工坊（Maid Atelier）皮肤** 在对话页面左右两侧显示的两个鲸鱼娘女仆立绘，切换右侧鲸鱼娘是否戴眼镜，并调整侧栏的工作区横幅高度、导航行高、会话清单行高、段落间距，以及导航文字 / 「工作区」标题 / 工作区名 / 会话名四个独立字号。它是面向这套皮肤的窄范围工具，不是通用界面管理器。
 
-The plugin's display name is **Whale maid figure hider & small-screen compact mode** (Chinese: **鲸鱼娘立绘隐藏及小屏紧凑模式**).
+插件显示名为 **鲸鱼娘立绘隐藏及小屏紧凑模式**（英文 **Whale maid figure hider & small-screen compact mode**）。
 
-**A fresh install is already in small-screen compact mode.** Since 0.1.7 the plugin defaults ARE the compact set (banner 30 px, navigation row 24 px, conversation row 24 px, section spacing −5 px, all four font groups 13 px, landing trim on the conversation page at 65 px). To return the sidebar to the skin's / DSH's own sizes, click **Non-compact (native)** at the top of the settings page, or **Restore native** next to an individual slider.
+**安装后即为小屏紧凑模式。** 自 0.1.7 起，本插件的默认值就是紧凑参数（横幅 30 px、导航行高 24 px、会话行高 24 px、段落间距 −5 px、四组字号 13 px、对话页也用新建会话上沿 65 px）。想让侧栏回到皮肤 / DSH 原本的尺寸，点设置页顶部的「非紧凑模式（原生）」，或单独点某个滑杆旁的「恢复原生」。
 
-## Switches and behavior
+## 开关与效果
 
-The settings appear directly on this plugin's page in Plugins, top to bottom:
+本插件插件页内直接显示的设置（按页面从上到下的顺序）：
 
-| Setting | Default (fresh install) | Native (skin / DSH) | Effect |
+| 设置 | 默认（安装后） | 原生值（皮肤 / DSH） | 说明 |
 | --- | --- | --- | --- |
-| Hide the left whale maid | On | On | Hides the whale-maid figure at the lower left of the conversation area (`data-maid-character="left"`). |
-| Hide the right whale maid | On | On | Hides the whale-maid figure at the lower right (`right`), including her glasses variant (`vision`). |
-| Show glasses on the right whale maid | Off | Off | On: the right whale maid uses her glasses artwork (`vision`). Off: she uses her regular artwork (`right`). |
-| Edge-to-edge top · immersive title bar (experimental) | On | — | Windows desktop window only: the sidebar and conversation column start at the very top edge, see below. |
-| Right-aligned caption menu (experimental) | On | — | Moves the 应用 / 编辑 menu to the window's top right, see below. |
-| Use the new-session top trim during conversations (experimental) | **On** | Off | On: the conversation page keeps the new-session deep-blue band + bow + white lace. Off: the conversation page returns to the skin's native gold-lined damask ornament. |
-| Workspace banner height | **30 px** | 54 px | 22–54 px slider, step 1 px: minimum height of each workspace banner in the sidebar; smaller is more compact. |
-| Sidebar navigation row height | **24 px** | 32 px | 24–48 px slider, step 1 px: height of each navigation row in the expanded sidebar (Plugins, Plugins market, … More). The collapsed icon rail is unchanged. |
-| Conversation list row height | **24 px** | 32 px | 24–48 px slider, step 1 px: height of each conversation row in the sidebar list. Only the row height changes — text size, times, icons and “Show N more conversations” are untouched. |
-| Sidebar section spacing | **−5 px** | 0 px | −8…+8 px slider, step 1 px, for the vertical gaps New session → navigation list, between navigation rows, and navigation list → Workspaces. **Negative tightens** (up to 8 px is taken from each native gap, never below zero); **positive loosens**. |
-| Navigation text font size | **13 px** | 14 px | 12–18 px; only the navigation item labels in the expanded sidebar (Plugins, Plugins market, … More). |
-| “Workspaces” heading font size | **13 px** | 15 px | 12–18 px; only the small Workspaces heading; its search/view/add buttons and the workspace list are untouched. |
-| Workspace name font size | **13 px** | 15 px | 12–18 px; only each workspace name in the sidebar (nested workspaces included; skin native 15 px, nested 14 px); conversation names and icons are untouched. |
-| Conversation name font size | **13 px** | 13 px | 12–18 px; only each conversation name in the sidebar; times, icons and “Show N more conversations” are untouched. |
-| Light background brightness | **80 %** | 80 % | 60–100 % slider, step 1, see below. **Second-to-last row.** |
-| Keep the pin button visible while unpinned (experimental) | On | — | Switch, see below. **Last row.** |
+| 隐藏左侧鲸鱼娘 | 开启 | 开启 | 隐藏对话区左下角的左侧鲸鱼娘立绘（`data-maid-character="left"`）。 |
+| 隐藏右侧鲸鱼娘 | 开启 | 开启 | 隐藏对话区右下角的右侧鲸鱼娘立绘（`right`），同时覆盖她的戴眼镜形态（`vision`）。 |
+| 右侧鲸鱼娘戴眼镜 | 关闭 | 关闭 | 开启：右侧鲸鱼娘改用戴眼镜的立绘（`vision`）；关闭：显示普通右侧立绘（`right`）。 |
+| 顶到顶 · 沉浸式顶栏（实验性） | 开启 | — | 仅 Windows 桌面窗口：侧栏与对话栏从窗口最顶端开始，见下文。 |
+| 顶栏菜单右对齐（实验性） | 开启 | — | 把「应用 编辑」菜单移到窗口右上角，见下文。 |
+| 对话页也用「新建会话」上沿（实验性） | **开启** | 关闭 | 开启时对话页顶部改用新建会话页那条深蓝底 + 蝴蝶结 + 白蕾丝花边；关闭时对话页恢复皮肤原生金线织锦顶饰。 |
+| 工作区横幅高度 | **30 px** | 54 px | 滑杆 22–54 px，步长 1 px，调整侧栏里每个工作区横幅的最小高度；数值越小越紧凑。 |
+| 侧栏导航行高 | **24 px** | 32 px | 滑杆 24–48 px，步长 1 px，调整展开侧栏里「插件」「插件市场」……「更多」等每个导航项的高度。折叠成图标栏时不变。 |
+| 会话清单行高 | **24 px** | 32 px | 滑杆 24–48 px，步长 1 px，调整侧栏会话列表里每个对话所占一行的高度。只改行高，不动文字大小、时间、图标和「展开其余 N 个会话」。 |
+| 侧栏段落间距 | **−5 px** | 0 px | 滑杆 −8…+8 px，步长 1 px，调整「新会话」→ 导航列表、各导航项之间、导航列表 →「工作区」的纵向间距。**负值收紧**（每处原生留白最多各扣 8 px、扣到 0 为止），**正值放松**。 |
+| 导航文字字号 | **13 px** | 14 px | 滑杆 12–18 px，只改展开侧栏里「插件」「插件市场」……「更多」等导航项文字。 |
+| 「工作区」标题字号 | **13 px** | 15 px | 滑杆 12–18 px，只改侧栏里「工作区」这个小标题文字；不动右侧的搜索/视图/添加按钮和工作区列表。 |
+| 工作区名字号 | **13 px** | 15 px | 滑杆 12–18 px，只改侧栏工作区列表里每个工作区名（含嵌套工作区；皮肤原生 15 px，嵌套 14 px）；不动会话名和图标。 |
+| 会话名字号 | **13 px** | 13 px | 滑杆 12–18 px，只改侧栏会话列表里每个会话名；不动时间、图标和「展开其余 N 个会话」。 |
+| 浅色背景亮度 | **80 %** | 80 % | 滑杆 60–100 %，步长 1，见下文。**页面倒数第二项。** |
+| 置顶按钮未选中时保持可见（实验性） | 开启 | — | 开关，见下文。**页面最后一项。** |
 
-- Both hiding switches are on by default, so the figures are hidden as soon as the plugin is installed; clearing one restores that figure immediately. The two sides are independent: you can keep only the left, only the right, or hide both.
-- **The glasses switch is off by default.** It only switches the right figure's artwork, applies immediately, and takes precedence over the skin's own **“Glasses for Flash”** option. It only works while the right whale maid would be shown anyway: with Hide the right whale maid on, or while the skin itself hides the artwork (the skin's “match the model” mode selecting another model, its scheduled artwork hiding, or its narrow-screen exit), this switch does not force the right figure into view.
-- **Workspace banner height** reuses the skin's own `--maid-workspace-row-height` variable and only affects workspaces, not conversations. Dragging previews live; releasing the slider or moving focus away saves it. When set here it overrides the skin manager's or the skin's own setting of the same name.
-- **Sidebar navigation row height** only affects the expanded sidebar's navigation rows (including the More button, which shares the native row style): the native 32 px emits no rule; smaller values make the list more compact and scale down the “unpin” button. The collapsed icon rail keeps its native layout.
-- **Conversation list row height** only affects the conversation rows of the sidebar list (the nodes the skin marks `data-maid-session-row`, under workspaces and in the flat list): the native 32 px emits no rule; other values set only those rows' `height`. Row content stays vertically centred; conversation name size, times, icons and the “Show N more conversations” button are untouched.
-- **Sidebar section spacing** at the native 0 px emits no rule. Each native separator (new-session button margin-bottom 8, new-session row margin-bottom 6, scroll region margin-top 4, the scroll grid's top row 8, gap between navigation rows 2, navigation-list margin-bottom 8, the scroll grid's 2 px row before Workspaces) gets the slider value added: negative tightens and never goes below zero; positive loosens.
-- The four **font size** sliders are independent, one per text group: navigation labels (native 14 px), the Workspaces heading (skin 15 px), workspace names (skin 15 px, nested 14 px), conversation names (skin 13 px). A group at its native value emits no rule; other values override only that group's selector. The brand title, New session button, row times / counters and everything else are outside these four sliders. Native 22 px row line height is kept, so labels up to 18 px still fit the native 32 px rows.
-- **Every slider has a “Restore native” button** on its right: it goes back to the skin / DSH native value (banner 54, navigation row 32, conversation row 32, section spacing 0, fonts 14/15/15/13, trim height 56, caption inset 146, brightness 80 %), **not** the plugin's compact default. It is disabled while the value already equals the native value; clicking it previews immediately, saves, and clears any unsaved drag draft. It is also disabled while read-only or while a save is in progress.
-- All settings apply immediately and save to this plugin's own configuration; no reinstall is needed.
+- 两个隐藏开关默认都开启，装上即隐藏左右立绘；关闭立即恢复对应立绘。左侧、右侧互不影响：可以只留左边、只留右边或两边都隐藏。
+- **戴眼镜开关**默认关闭。它只切换右侧立绘的两种形态，立即生效，并以本插件设置为准，**优先于皮肤自带的“Flash 戴眼镜”选项**。仅在右侧鲸鱼娘本来应当显示时生效：如果“隐藏右侧鲸鱼娘”开启，或者皮肤自己处于隐藏立绘的状态（例如皮肤设为“按模型显示”后当前模型不是右侧对应的 Flash、皮肤开了“定时隐藏立绘”或窄屏下的自动撤离），本开关不会把右侧立绘强制显示出来。
+- **工作区横幅高度**沿用皮肤自己的同名变量 `--maid-workspace-row-height`，只影响工作区、不影响会话。拖动时实时预览，松手/失焦时保存；从本插件调整后，它会覆盖皮肤管理器/皮肤里的同名设置。
+- **侧栏导航行高**只影响展开的侧栏导航项（含「更多」按钮，它们共用同一个原生行样式）：原生 32 px 不输出任何规则；调小可让列表更紧凑，同时按比例缩短「取消固定」小按钮。收成图标栏（rail）时保持原生布局。
+- **会话清单行高**只影响侧栏会话列表里的会话行（皮肤标记为 `data-maid-session-row` 的节点，含工作区下的会话和扁平列表）：原生 32 px 不输出规则；调到其他值时只设置这些行的 `height`。行内文字垂直居中；会话名字号、时间、图标、以及「展开其余 N 个会话」按钮都不受影响。
+- **侧栏段落间距**为原生 0 px 时不输出规则。每处原生留白（新会话按钮下边距 8、新会话行下边距 6、滚动区上边距 4、导航列表上方网格空行 8、导航项之间 2、导航列表下边距 8、导航列表与工作区之间网格空行 2）都加上滑杆值：负值收紧、永不为负；正值放松。
+- 四个**字号**滑杆相互独立，各管一组文字：导航文字（原生 14 px）、「工作区」标题（皮肤 15 px）、工作区名字（皮肤 15 px，嵌套 14 px）、会话名字（皮肤 13 px）。某组等于其原生值时不输出该组规则；调到其他值时只覆盖自己那组的选择器。品牌标题、新会话按钮、会话时间/未读数等不在范围内。行高保持原生 22 px，放大到 18 px 也能放进原生 32 px 行高。
+- **每个滑杆右侧都有「恢复原生」按钮**：回到该组的皮肤 / DSH 原生值（横幅 54、导航行高 32、会话行高 32、段落间距 0、字号 14/15/15/13、上沿高度 56、菜单距右沿 146、亮度 80 %），**不是**插件默认的紧凑值。当前已是原生值时按钮置灰；点击后实时预览并保存（会清除尚未保存的拖动草稿）。只读或保存中时按钮置灰。
+- 以上设置调整后立即生效并保存到本插件自己的配置，无需重装。
 
-## What stays untouched
+## 不受影响
 
-- The palace backdrop (a background on the character stage itself), the sidebar chibi ornament, composer lace, titlebar, sidebar, and all other skin decorations.
-- Native DSH UI (apart from the navigation row height, conversation list row height, spacing and four font sizes that the sliders explicitly adjust), other plugins' UI, and the skin's error-page figure ornaments when it fails to load.
-- The skin's code, stylesheet, settings, and internal storage are never modified or read. The banner height only overrides the CSS variable the skin consumes; the sidebar spacing, fonts, brightness and pin-button polish only add rules to this plugin's own `<style>`; disabling or uninstalling the plugin restores everything.
+- 宫殿背景（角色舞台自身的背景图）、侧栏 Q 版挂件、输入框蕾丝、标题栏、侧栏和其他皮肤装饰。
+- DSH 原生界面（除上面滑杆明确调整的侧栏导航行高、会话清单行高、间距与四组字号外）、其他插件的界面，以及皮肤加载失败时的错误页双立绘装饰。
+- 不修改皮肤代码、样式、设置或内部存储。横幅高度只在本插件生效期间覆盖皮肤消费的 CSS 变量；侧栏间距、字号、亮度、置顶按钮兼容只在本插件自己的 `<style>` 里加覆盖规则。禁用或卸载插件即全部恢复原样。
 
-## Requirements
+## 环境要求
 
-- The `@smalltailqwq/dsh-client-ui-skin-maid-atelier` skin installed and enabled. The plugin matches the data attributes the skin puts on its own figures rather than pinning a skin version; the glasses variant was checked against skin `0.4.0-rc.1` (which carries the separate `vision` figure node). With no active skin there is nothing to hide or switch and no error. The navigation row height, conversation list row height, section spacing and the four font sizes match the DSH 0.4.0-rc.2 sidebar class suffixes and the skin's row markers, and only apply to the expanded sidebar while the Maid Atelier skin is active.
-- No DSH host version is declared: use the plugin on the DSH builds that load it.
+- 已安装并启用 `@smalltailqwq/dsh-client-ui-skin-maid-atelier`。本插件按该皮肤自带的数据属性识别角色，不绑定版本号；眼镜形态对照的皮肤版本为 `0.4.0-rc.1`（含独立的 `vision` 立绘节点）。未安装或未启用皮肤时没有可隐藏或切换的立绘，也不会报错。侧栏导航行高、会话清单行高、段落间距和四个字号按 DSH 0.4.0-rc.2 原生侧栏的 class 后缀 / 皮肤标记匹配，仅作用于 Maid Atelier 皮肤启用时的展开侧栏。
+- 不声明 DSH 宿主版本要求：可在当前能正常加载本插件的 DSH 上使用。
 
-## Install and use
+## 安装与使用
 
-Install from npm:
+从 npm 安装：
 
 ```sh
 dsh plugin --profile desktop add dsh-whalemaid-hider
 ```
 
-Or install/update it in the DSH plugin manager. Then open **Plugins → Whale maid figure hider & small-screen compact mode** (Chinese UI: **鲸鱼娘立绘隐藏及小屏紧凑模式**): directly after the description you should see the settings above. The bundled `cordis.patch.yml` template already carries the compact defaults: `hideLeftMaid: true`, `hideRightMaid: true`, `rightMaidGlasses: false`, `immersiveTop: true`, `captionRight: true`, `landingTrim: true`, `landingTrimHeight: 65`, `captionRightInset: 146`, `workspaceRowHeight: 30`, `sidebarNavRowHeight: 24`, `sidebarSessionRowHeight: 24`, `sidebarSectionGap: -5`, `sidebarNavFontSize: 13`, `sidebarSectionFontSize: 13`, `sidebarWorkspaceFontSize: 13`, `sidebarSessionFontSize: 13`, `sceneBrightnessLight: 80`, `pinButtonVisible: true`.
+或在 DSH 插件管理器中安装/更新。安装后打开 **插件 → 鲸鱼娘立绘隐藏及小屏紧凑模式**（英文界面为 **Whale maid figure hider & small-screen compact mode**）：说明文字后直接显示上述设置。内置 `cordis.patch.yml` 模板中的值即紧凑默认：`hideLeftMaid: true`、`hideRightMaid: true`、`rightMaidGlasses: false`、`immersiveTop: true`、`captionRight: true`、`landingTrim: true`、`landingTrimHeight: 65`、`captionRightInset: 146`、`workspaceRowHeight: 30`、`sidebarNavRowHeight: 24`、`sidebarSessionRowHeight: 24`、`sidebarSectionGap: -5`、`sidebarNavFontSize: 13`、`sidebarSectionFontSize: 13`、`sidebarWorkspaceFontSize: 13`、`sidebarSessionFontSize: 13`、`sceneBrightnessLight: 80`、`pinButtonVisible: true`。
 
-## Quick setup (since 0.1.7)
+## 快速设置（0.1.7 起）
 
-At the top of the settings tab, the **Quick setup** card offers two one-click buttons. A click submits the whole set as **one atomic write**, applies immediately and saves:
+设置页顶部的「快速设置」卡片有两个一键按钮，点击后**整组参数作为一次原子写入提交**、立即生效并保存：
 
-| Button | Effect |
+| 按钮 | 作用 |
 | --- | --- |
-| **Non-compact (native)** | Applies the skin's / DSH's native sizes: figures hidden, glasses off, Edge-to-edge top and the right-aligned menu on (menu 146 px from the right), **Use the new-session top trim during conversations off** (the conversation page returns to the native gold damask, trim height 56 px), banner 54 px, navigation row 32 px, conversation row 32 px, section spacing 0 px, font groups 14/15/15/13 px. |
-| **Compact mode (default)** | The state a fresh install resolves to: figures hidden, glasses off, Edge-to-edge top and the right-aligned menu on (menu 146 px from the right), **Use the new-session top trim during conversations on** (trim height 65 px), banner 30 px, navigation row 24 px, conversation row 24 px, section spacing −5 px, all four font groups 13 px. |
+| **非紧凑模式（原生）** | 套用皮肤 / DSH 原生尺寸：隐藏左右立绘、右侧不戴眼镜、顶到顶与菜单右对齐开启（菜单距右沿 146 px）、**关闭「对话页也用新建会话上沿」**（对话页回到原生金线织锦，上沿高度 56 px）、横幅 54 px、导航行高 32 px、会话行高 32 px、段落间距 0 px、四组字号 14/15/15/13 px。 |
+| **紧凑模式（默认）** | 本插件安装后的默认状态：隐藏左右立绘、右侧不戴眼镜、顶到顶与菜单右对齐开启（菜单距右沿 146 px）、**开启「对话页也用新建会话上沿」**（上沿高度 65 px）、横幅 30 px、导航行高 24 px、会话行高 24 px、段落间距 −5 px、四组字号全部 13 px。 |
 
-- Both buttons write all 16 layout fields as explicit values (`set`), so one click always lands exactly on the preset whatever was changed before; there is never a half-applied state.
-- When the values shown on the page already equal a preset, that preset's button is outlined as the current state (after a fresh install it is **Compact mode (default)**); clicking it again only prints “already …” under the buttons and writes nothing. The other button is always clickable to switch in one go.
-- Both buttons are unavailable while a save is in flight (they briefly grey out) or while the configuration is read-only.
-- Neither button **touches “Light background brightness” or “Keep the pin button visible while unpinned”**: those two are independent personal choices, not part of the presets' 16 fields, and are neither previewed nor written. Brightness has its own Restore native (80 %); the pin switch is a plain toggle.
+- 两个按钮都会把各自那 16 个布局字段逐一写入为对应的具体值（`set`），所以无论之前改过什么都能一键到位，不存在“只改了一半”的中间状态。
+- 当页面显示的配置已经等于某个预设时，该按钮带描边高亮表示“当前就是这个状态”（安装后默认高亮的是「紧凑模式（默认）」）；此时再点它只会在按钮下方提示“当前已是…”、**不会写入任何东西**。另一个按钮始终可点，一键切换过去。
+- 保存进行中（按钮短暂置灰）或配置只读时两个按钮都不可用。
+- 两个按钮都**不会改动「浅色背景亮度」和「置顶按钮未选中时保持可见」**：这两项是独立的个人偏好，既不在预设的 16 个字段里，也不会被预览或写入，保持你当前的选择。亮度可用它自己的「恢复原生」回到 80 %；置顶开关直接点即可。
 
-## Caption menu distance from the right edge (since 0.1.7)
+## 顶栏菜单距右沿距离（0.1.7 起）
 
-While **Right-aligned caption menu** is on, the 应用 / 编辑 menu buttons sit at the top right. If buttons from **other plugins** (pin, toolbars, etc.) collide with them there, move the menu left with the slider right below the switch: **Caption menu distance from right edge** (`captionRightInset`).
+「顶栏菜单右对齐（实验性）」开启时，「应用」「编辑」两个菜单按钮被移到窗口右上角。顶栏右侧如果还有**其它插件放的按钮**（比如置顶、固定、其它工具条的图标）与菜单撞在一起，用紧随其后的滑块 **「顶栏菜单距右沿距离」**（`captionRightInset`）把菜单往左挪：
 
-- Meaning: distance from the window's right edge to the menu's right edge, **138–480 px, default 146 px, step 1 px**. The native minimise / maximise / close buttons take the rightmost 138 px; 146 px = 138 + an 8 px gap. Larger moves the menu further left.
-- Same controls as every number setting above: slider | − | number box with `px` | + | Restore native.
-- Coexistence with the `dsh-always-on-top` pin button (fixed at `right:146px`, 28 px wide): while that button is in the page, the menu automatically leaves at least its width plus a gap, so the distance is **never below 182 px** (the larger of your value and 182). Without that plugin there is no such floor: values down to 138 px apply as set.
-- With **Right-aligned caption menu** off, this setting emits no rule (the menu is back at its native top-left position); the value is kept and used again when the switch is turned back on.
+- 含义：菜单**右边缘到窗口右边缘**的距离，**138–480 px，默认 146 px，步进 1 px**。原生最小化 / 最大化 / 关闭三个窗口按钮约占最右侧 138 px，默认 146 px = 138 px + 8 px 间隙。数值越大菜单越靠左。
+- 控件的用法和上方所有数字项一致：滑杆 ｜「−」｜ 数字输入框（带 `px`）｜「+」｜「恢复原生」。
+- 与 `dsh-always-on-top` 的置顶按钮共存：那个按钮固定在 `right:146px`、宽 28 px。只要它存在于页面，菜单会自动至少让出「按钮宽度 + 两侧间隙」，即右沿距离**不会小于 182 px**（取你设的值与 182 的较大者）。没有装那个插件时不受此限，可一直调到 138 px。
+- 关闭「顶栏菜单右对齐」后本项不产生任何规则（菜单回到左上角原生位置），但数值会保留，再打开时继续使用。
 
-### Light background brightness (since 0.1.7, second-to-last row)
+### 浅色背景亮度（0.1.7 起，页面倒数第二项）
 
-- `sceneBrightnessLight`: slider 60–100%, default 80%, step 1, unit %. It mirrors the skin's own “Light background brightness” setting: this plugin declares the skin's own variable `--maid-scene-brightness-light` (the skin writes it inline on `<html>`, as a 0.60–1.00 factor) under `body[data-dsh-maid-atelier]` in its own stylesheet, overriding the skin's value for exactly what the skin does with it — `filter: brightness()` on `[data-skin-chrome=character-stage]` (the palace backdrop and the stage holding both figures) in the light theme. 100% is the original artwork brightness, smaller darkens; the dark theme uses other artwork and is not affected.
-- Only the variable is overridden in this plugin's stylesheet; the skin's files, settings and skin-manager storage are not touched. Turning the plugin off returns the skin's own value.
-- Restore native returns it to 80 %; neither quick preset touches it, keeping your current choice.
+- `sceneBrightnessLight`：滑杆 60–100 %，默认 80 %，步进 1，单位 %。对应皮肤自己的「浅色背景亮度」设置：本插件把皮肤同名变量 `--maid-scene-brightness-light`（皮肤写在 `<html>` 的内联样式里，取 0.60–1.00）以同样的名字声明在 `body[data-dsh-maid-atelier]` 作用域中，覆盖皮肤的值，作用于皮肤用该变量做的同一件事——浅色主题下 `[data-skin-chrome=character-stage]`（宫殿背景与两侧立绘所在的舞台）的 `filter: brightness()`。100% 为原图亮度，越小越暗；深色主题使用另一套图，不受本项影响。
+- 只在本插件样式表里覆盖变量，不改皮肤文件、皮肤设置或皮肤管理器里的存储；关闭/卸载插件即回到皮肤自己的值。
+- 「恢复原生」回到 80 %；两个快速预设都不改动它，保留你当前的选择。
 
-### Keep the pin button visible while unpinned (experimental, since 0.1.7, last row)
+### 置顶按钮未选中时保持可见（实验性，0.1.7 起，页面最后一项）
 
-- `pinButtonVisible`: switch, default on. The optional `dsh-always-on-top` plugin's pin button (`#dsh-always-on-top`, 28 px, top right of the window) is natively `opacity:.55` with a colour inherited from the page (dark ink on the light theme), so on the Maid Atelier deep-blue caption band it is nearly invisible (brightest pixel about rgb(23,33,70) on a rgb(12,20,53) ground).
-- While on, this plugin restyles only its **unpinned** state (no `.is-on` / `.is-busy` / `.is-error`) through its own stylesheet: a light icon on the caption band at 92% opacity, fully opaque on hover with a faint tinted tile, and fully visible on keyboard focus. Pinned (blue highlight), busy and error states keep `dsh-always-on-top`'s own styling untouched; with that plugin absent this switch has no effect. No file of that plugin is modified; turning the switch off restores its original look immediately.
-- Neither quick preset touches it.
+- `pinButtonVisible`：开关，默认开启。可选的 `dsh-always-on-top` 插件的置顶按钮（`#dsh-always-on-top`，28 px，位于窗口右上角）在未置顶时原本是 `opacity:.55` 且颜色继承自界面（浅色主题下为深色文字），落在女仆工坊的深蓝顶栏上几乎看不见（实测最亮像素约 rgb(23,33,70)，背景约 rgb(12,20,53)）。
+- 开启后，本插件只在它「未置顶」状态（不带 `.is-on` / `.is-busy` / `.is-error`）时通过自己的样式表覆盖颜色：图标改为顶栏上的浅色、不透明度 92%，鼠标悬停时不透明度 100% 并带一层很淡的底色，键盘聚焦时同样完全可见。已置顶（蓝色高亮）、忙碌、出错三种状态完全保持 `dsh-always-on-top` 自己的样式；没有安装那个插件时本项没有任何作用。不修改该插件的任何文件；关闭本开关立即恢复它原本的外观。
+- 两个快速预设都不改动它。
 
-### Edge-to-edge top, landing trim and the upper hairline (since 0.1.7)
+### 顶到顶、花边与上沿细线（0.1.7 起）
 
-- **Edge-to-edge top · immersive title bar (experimental)** (`immersiveTop`, default on): Windows desktop window + Maid Atelier skin only. Sidebar and conversation column start at the very top edge instead of below the 40 px caption band. While on, the new-session page's deep-blue band, bow and white lace also follow the “New-session top trim height” slider so their lace edge lines up with the window buttons. It does **not** make the conversation page use the landing ornament — that is the next switch alone.
-- **Use the new-session top trim during conversations (experimental)** (`landingTrim`, **default on** since 0.1.7): when on, the conversation page shows the new-session deep-blue band + bow + white lace at the slider height (whether or not Edge-to-edge top is on); when off it keeps the skin's native gold-lined damask ornament (native 76 px) even while Edge-to-edge top stays on. Non-compact (native) turns it off.
-- **New-session top trim height** (`landingTrimHeight`, default 65 px, native 56 px, 56–120 px): total height of the deep-blue band + bow + white lace. Raising it never resizes or redraws the bow, gold line or lace — the whole group moves down and the extra height is same-colour deep-blue fill (`#091231`) above it; at 56 px it is back in its native place. It applies to the new-session page while Edge-to-edge top is on, and to the conversation page while Use the new-session top trim during conversations is on.
-- **The thin gold line above the lace is held dim**: the skin's ornament artwork contains, above its bright gold band, one extra very fine gold hairline that shrinks to about a single screen pixel at the native 51 px tile height. Depending on the sub-pixel sampling phase (opening or closing the right sidebar changes it) that pixel flips between bright gold — reading as a second gold line — and a dim dark gold. While Edge-to-edge top or Use the new-session top trim during conversations is on, this plugin masks that one-pixel zone in its own stylesheet with the artwork's own navy gap colour and paints a steady dim dark-gold hairline there. The bow, bright gold band, white lace, line position and trim height are untouched; the dark damask ornament (the conversation page's native trim when both switches are off) is not affected.
+- **顶到顶 · 沉浸式顶栏（实验性）**（`immersiveTop`，默认开启）：仅 Windows 桌面窗口 + 女仆工坊皮肤。侧栏与对话栏都从窗口最顶端开始，不再留 40 px 标题栏空带。开启时新建会话页顶部的深蓝底 + 蝴蝶结 + 白蕾丝也改用「新建会话上沿高度」滑块的高度，与窗口按钮下沿对齐。它**不会**让对话页改用 landing 花边——那由下一项单独决定。
+- **对话页也用「新建会话」上沿（实验性）**（`landingTrim`，**默认开启**）：开启时对话页顶部改用新建会话页那条深蓝底 + 蝴蝶结 + 白蕾丝花边（高度跟随滑块，无论顶到顶开没开）；关闭时对话页恢复皮肤原生金线织锦顶饰（原生 76 px），即使顶到顶仍开着。点「非紧凑模式（原生）」会把它关掉。
+- **新建会话上沿高度**（`landingTrimHeight`，默认 65 px，原生 56 px，范围 56–120 px）：深蓝底 + 蝴蝶结 + 白蕾丝花边的总高度。数值调大时蝴蝶结、金线、白蕾丝保持原生大小不变、整组整体下移，多出的高度全部是它上方的同色深蓝填充（`#091231`）；调回 56 px 即原生位置。对新建会话页生效的时机是「顶到顶」开启时；对对话页生效的时机是「对话页也用新建会话上沿」开启时。
+- **花边上方的细金线保持黯淡**：皮肤这条花边的贴图本身在亮金带上方还画了一条极细的金色发丝线，缩到 51 px 高后只占约一个屏幕像素；受缩放采样影响，它有时被渲染成亮金（看起来和下面的亮金带组成“双金线”），有时是黯淡的暗金（例如开关右侧栏后），看起来像多出一条线又消失。本插件在「顶到顶」或「对话页也用新建会话上沿」生效时，用自己样式表里的遮罩把这一像素固定为黯淡的暗金色（并盖掉它原本随采样忽亮忽暗的像素），花边的蝴蝶结、亮金带、白蕾丝、行高与其中线位置都保持原样；与这条细线无关的深色织锦花纹顶饰（两项都关闭时的对话页原生顶饰）不受影响。
 
-## Scope
+## 边界
 
-- Presentation only: the Host declares seven live-editable boolean settings (hide left / hide right / glasses / Edge-to-edge top / right-aligned menu / new-session trim on the conversation page / pin-button visible while unpinned) and eleven numeric settings (trim height 56–120, menu inset 138–480, banner 22–54, navigation row 24–48, conversation row 24–48, section spacing −8…8, four font groups 12–18, light background brightness 60–100 %), and the browser half keeps just one `<style>` element of its own plus the settings page. No network access, no data collection, no Cordis business events emitted. No file other than this plugin's own configuration is modified; the two Quick setup buttons only write this plugin's own 16 layout fields through one atomic multi-field form mutation.
-- Hiding uses `visibility:hidden` + `opacity:0` instead of `display:none`, keeping each figure's box in layout so the skin's own character-fit measurement is unaffected and the remaining figure does not jump when the other side is hidden. The glasses switch likewise only changes which right-side node is visible while the skin allows it to show; no skin attributes are written.
+- 纯展示层插件：Host 只声明七个可热更新的布尔配置（隐藏左 / 隐藏右 / 戴眼镜 / 顶到顶 / 菜单右对齐 / 对话页用新建会话上沿 / 置顶按钮未选中时保持可见）和十一个数值配置（上沿高度 56–120、菜单距右沿 138–480、横幅 22–54、导航行高 24–48、会话行高 24–48、段落间距 −8…8、四组字号 12–18、浅色背景亮度 60–100 %），浏览器半段只维护一个本插件自己的 `<style>` 元素和配置页；不发起网络请求、不收集数据，也不发出 Cordis 业务事件。除本插件自己的配置外不修改任何文件；「快速设置」两个按钮只通过配置表单的原子多字段写入改本插件自己的 16 个布局字段。
+- 隐藏用 `visibility:hidden` + `opacity:0` 而不是 `display:none`，保留立绘在布局中的占位，使皮肤自身的角色适配测量不受影响；剩下的立绘不会因为另一侧被隐藏而跳位。眼镜切换同样只改对应节点在皮肤允许显示时的可见性，不改动皮肤属性。
 
-## License
+## 许可
 
 [MIT](LICENSE)
 
-This plugin bundles no code or artwork from the Maid Atelier skin. The names “DeepSeek Harness” and “Maid Atelier” are used only to describe compatibility.
+本插件不包含 Maid Atelier 皮肤的任何代码或美术素材；“DeepSeek Harness”“Maid Atelier”等名称仅用于说明兼容对象。
