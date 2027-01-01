@@ -62,7 +62,7 @@ window.__ModuleLoader__.load({
       landingTrimTitle: '对话页也用「新建会话」上沿（实验性）',
       landingTrimDesc: '对话页顶部也使用新建会话页的蝴蝶结花边，不再随会话切换成金线织锦；关闭则恢复皮肤原生顶饰。仅 Windows 桌面窗口、女仆工坊皮肤下生效。',
       landingHeightTitle: '新建会话上沿高度',
-      landingHeightDesc: '顶部蝴蝶结花边的总高度：56–120 px，默认 65 px（原生 56 px）。调大时花边整体下移，多出的高度是同色深蓝填充，蝴蝶结与蕾丝保持原样。',
+      landingHeightDesc: '顶部蝴蝶结花边的总高度：65–120 px，默认 65 px，也就是原生值。调大时花边整体下移，多出的高度是同色深蓝填充，蝴蝶结与蕾丝保持原样。',
       navRowTitle: '侧栏导航行高',
       navRowDesc: '展开的侧栏里「插件」「更多」等每个导航项的行高：24–48 px，默认 24 px（原生 32 px）。折叠成图标栏时不变。',
       sessionRowTitle: '会话清单行高',
@@ -99,7 +99,7 @@ window.__ModuleLoader__.load({
       quickTitle: '小屏紧凑模式',
       quickDesc: '预置只改此栏：顶栏与花边、侧栏高度与间距、字号。「鲸鱼娘立绘」「浅色背景亮度」「与其它插件兼容」均保持不变。',
       quickNative: '非紧凑模式（原生）',
-      quickNativeTip: '此栏全部取原生值：顶到顶、菜单右对齐与菜单距右沿 146 px 不变，关闭对话页的蝴蝶结上沿，上沿高度 56 px，横幅 54 px，导航与会话行高 32 px，段落间距 0 px，导航文字 / 「工作区」标题 / 工作区名 / 会话名字号 14/15/15/13 px。',
+      quickNativeTip: '此栏全部取原生值：顶到顶、菜单右对齐与菜单距右沿 146 px 不变，关闭对话页的蝴蝶结上沿，上沿高度 65 px，横幅 54 px，导航与会话行高 32 px，段落间距 0 px，导航文字 / 「工作区」标题 / 工作区名 / 会话名字号 14/15/15/13 px。',
       quickNativeAlready: '当前已是非紧凑模式（原生）',
       quickNativeDone: '已切换为非紧凑模式（原生）',
       quickCompact: '紧凑模式（默认）',
@@ -133,7 +133,7 @@ window.__ModuleLoader__.load({
       landingTrimTitle: 'Use the new-session top trim during conversations (experimental)',
       landingTrimDesc: 'Keeps the new-session bow-and-lace ornament on the conversation page instead of the native gold damask. Off restores the skin’s own ornament. Windows desktop window and Maid Atelier skin only.',
       landingHeightTitle: 'New-session top trim height',
-      landingHeightDesc: 'Total height of the bow-and-lace top trim: 56–120 px, default 65 px (native 56 px). Raising it moves the ornament down unchanged and fills the extra space above it with the same deep blue.',
+      landingHeightDesc: 'Total height of the bow-and-lace top trim: 65–120 px, default 65 px (also the native value). Raising it moves the ornament down unchanged and fills the extra space above it with the same deep blue.',
       navRowTitle: 'Sidebar navigation row height',
       navRowDesc: 'Height of each navigation row in the expanded sidebar (Plugins, More, …): 24–48 px, default 24 px (native 32 px). The collapsed icon rail is unchanged.',
       sessionRowTitle: 'Conversation list row height',
@@ -170,7 +170,7 @@ window.__ModuleLoader__.load({
       quickTitle: 'Small-screen compact mode',
       quickDesc: 'These presets change only this card: Caption bar and top trim, Sidebar heights and spacing, Font sizes. Whale-maid figures, Light background brightness and Compatibility with other plugins stay as they are.',
       quickNative: 'Non-compact (native)',
-      quickNativeTip: 'Sets every setting in this card to the native values: Edge-to-edge top, the right-aligned menu and its 146 px inset stay on; the bow-and-lace trim on the conversation page is turned off; trim height 56 px, banner 54 px, navigation and conversation rows 32 px, section spacing 0 px, font sizes for navigation labels / the “Workspaces” heading / workspace names / conversation names 14/15/15/13 px.',
+      quickNativeTip: 'Sets every setting in this card to the native values: Edge-to-edge top, the right-aligned menu and its 146 px inset stay on; the bow-and-lace trim on the conversation page is turned off; trim height 65 px, banner 54 px, navigation and conversation rows 32 px, section spacing 0 px, font sizes for navigation labels / the “Workspaces” heading / workspace names / conversation names 14/15/15/13 px.',
       quickNativeAlready: 'Already non-compact (native)',
       quickNativeDone: 'Switched to non-compact (native)',
       quickCompact: 'Compact mode (default)',
@@ -259,11 +259,19 @@ window.__ModuleLoader__.load({
     function sectionGap(value) {
       return clampInt(value, SECTION_GAP_MIN, SECTION_GAP_MAX, SECTION_GAP_DEFAULT);
     }
-    /** Top-edge "landing" trim height (hero page and, per switch, the conversation page): 56–120 px. Native 56 px (no fill, no shift); plugin/compact default 65 px. */
-    const LANDING_TRIM_MIN = 56;
+    /**
+     * Top-edge "landing" trim height (hero page and, per switch, the conversation
+     * page): 65–120 px, native value 65 px. 65 px is also the minimum: shorter
+     * bands clip the ornament when Edge-to-edge top is on. (The skin's ornament
+     * artwork itself is 56 px tall; the band is that artwork pushed down over a
+     * deep-blue fill, see landingTrimCss.)
+     */
+    const LANDING_TRIM_MIN = 65;
     const LANDING_TRIM_MAX = 120;
     const LANDING_TRIM_DEFAULT = 65;
-    const LANDING_TRIM_NATIVE = 56;
+    const LANDING_TRIM_NATIVE = 65;
+    /** Height of the skin's own ornament artwork layer (fixed by the skin's CSS; not a setting). */
+    const LANDING_TRIM_ART = 56;
     /**
      * Right-aligned caption menu (应用 / 编辑): distance from the window's right
      * edge to the menu's right edge, 138–480 px, default 146 px. 138 px is the
@@ -350,7 +358,7 @@ window.__ModuleLoader__.load({
      *   native  — “Non-compact (native)”: the skin's / DSH's own values —
      *             banner 54 px, both rows 32 px, gap 0, fonts 14/15/15/13 px,
      *             landing trim off (the native gold damask on the conversation
-     *             page), trim height 56 px; the top-bar switches keep the
+     *             page), trim height 65 px (the native value); the top-bar switches keep the
      *             values the card's defaults give them (on, inset 146).
      * The whale-maid figure switches, light background brightness and the
      * compatibility switches are NOT part of either preset: they are other
@@ -380,7 +388,7 @@ window.__ModuleLoader__.load({
         captionRight: true,
         captionRightInset: 146,
         landingTrim: true,
-        landingTrimHeight: 65,
+        landingTrimHeight: LANDING_TRIM_DEFAULT,
         workspaceRowHeight: ROW_HEIGHT_DEFAULT,
         sidebarNavRowHeight: NAV_ROW_DEFAULT,
         sidebarSessionRowHeight: SESSION_ROW_DEFAULT,
@@ -810,17 +818,18 @@ window.__ModuleLoader__.load({
      * visible and hides the workspace layer, so the bow-and-lace top edge
      * stays in place during a conversation too.
      *
-     * `landingTrimHeight` (56–120 px, default 65 px; 56 px is the skin's
-     * native landing band height) sets how tall the top edge is, without ever touching the
+     * `landingTrimHeight` (65–120 px, default 65 px = native value) sets how tall the top edge is, without ever touching the
      * art: the skin's ornament — its 26 px bloom strip, 51 px tile with gold
      * line and white lace, and the 80×42 bow at top 7 px — stays exactly as
-     * the skin draws it (56 px tall, native size, no rescaling, no repaint).
+     * the skin draws it (its artwork layer is 56 px tall, native size, no rescaling, no repaint).
      * Only the position changes: the whole landing layer is translated down
      * by f = h − 56, and a separate deep-blue fill strip (#091231, the art's
      * own top colour) is painted ABOVE it on the trim container from y = 0 to
      * y = f. So a taller value only widens the fill and pushes the intact
-     * ornament down. 56 px is the minimum (the native height): f = 0 → no
-     * fill, no translation, pixel-identical to the skin's own rendering. The
+     * ornament down. Band height = fill f + artwork 56 = h; at the native 65 px
+     * that is 9 px of deep-blue fill plus the untouched ornament. 65 px is the
+     * minimum because anything shorter clips the ornament under Edge-to-edge
+     * top, where the band starts at y = 0. The
      * fill never sits under or over the bow/gold/lace. The conversation
      * header is padded just enough to keep the title below the band, so a
      * taller band never covers the title.
@@ -860,9 +869,10 @@ window.__ModuleLoader__.load({
       // it the band starts at y = 0 while the header box still starts below
       // the caption row (the centre column keeps a 40 px top padding).
       const bandTop = immersive ? 0 : T;
-      // Extra height added ABOVE the native 56 px ornament. Positive → the
-      // ornament is pushed down by f px and the fill strip is f px tall.
-      const f = h - LANDING_TRIM_NATIVE;
+      // Extra height added ABOVE the skin's 56 px ornament artwork: f = h − 56
+      // (65 px native → f = 9). The ornament is pushed down by f px and the
+      // deep-blue fill strip is f px tall, so the band is f + 56 = h tall.
+      const f = h - LANDING_TRIM_ART;
       // Title glyphs start ~7 px below the header's padding edge; keep them
       // 3 px below the band's bottom (the lace ends 5 px above the band's
       // bottom edge, matching the skin's native tile placement).

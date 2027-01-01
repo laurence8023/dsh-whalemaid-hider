@@ -1,6 +1,6 @@
 {
   "name": "dsh-whalemaid-hider",
-  "version": "0.1.9",
+  "version": "0.2.0",
   "description": "Hides the two whale-maid figures of the Maid Atelier skin, switches the right one to glasses, and compacts the sidebar — banner, row heights, spacing and fonts. Installs in compact mode; the settings page is grouped into cards — Whale-maid figures, Small-screen compact mode, Light background brightness, and Compatibility with other plugins — and every slider can be restored to native. The presets in the Small-screen compact mode card change only that card; its per-setting details are collapsible.",
   "type": "module",
   "license": "MIT",

@@ -16,7 +16,7 @@ import z from '@deepseek-ai/schemastery'
  * conversation page with a 65 px band). Every slider’s native (skin / DSH)
  * value is still reachable through its own “Restore native” button and
  * through the “Non-compact (native)” quick button: banner 54, rows 32/32,
- * gap 0, fonts 14/15/15/13, landing trim off, band height 56.
+ * gap 0, fonts 14/15/15/13, landing trim off, band height 65.
  */
 export const Config = z.object({
   hideLeftMaid: z.boolean().default(true).volatile()
@@ -31,8 +31,8 @@ export const Config = z.object({
     .description('Experimental (default on): on Windows with the Maid Atelier skin only, move the 应用 / 编辑 caption menu to the top right, left of the window buttons. Independent of Edge-to-edge top.'),
   landingTrim: z.boolean().default(true).volatile()
     .description('Experimental (default on since 0.1.7): keep the deep-blue bow-and-lace ornament of the new-session page on the conversation page too, instead of the native gold damask. Off restores the native ornament; “Non-compact (native)” turns it off too. Whenever this or Edge-to-edge top is on, the faint gold hairline above the lace is held in a steady dim tone.'),
-  landingTrimHeight: z.number().min(56).max(120).step(1).default(65).volatile()
-    .description('Height of the deep-blue + bow + lace top trim, 56–120 px (default 65, native 56). Applies to the new-session page while Edge-to-edge top is on, and to the conversation page while Use the new-session top trim during conversations is on. Raising it shifts the ornament down unchanged and fills the extra space with deep blue.'),
+  landingTrimHeight: z.number().min(65).max(120).step(1).default(65).volatile()
+    .description('Height of the deep-blue + bow + lace top trim, 65–120 px (default 65, which is also the native value). Applies to the new-session page while Edge-to-edge top is on, and to the conversation page while Use the new-session top trim during conversations is on. Raising it shifts the ornament down unchanged and fills the extra space with deep blue.'),
   captionRightInset: z.number().min(138).max(480).step(1).default(146).volatile()
     .description('Distance in pixels from the window’s right edge to the right-aligned 应用 / 编辑 caption menu, 138–480 px (default 146: 138 px of window buttons plus an 8 px gap). Raise it to clear buttons other plugins place at the top right; it makes room for the pin button automatically. Only applies while captionRight is on.'),
   workspaceRowHeight: z.number().min(22).max(54).step(1).default(30).volatile()

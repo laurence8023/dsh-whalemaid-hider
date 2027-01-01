@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.0] — 2027-01-01
+
+### Changed
+
+- **“New-session top trim height” (`landingTrimHeight`): the native value is now 65 px, and so is the minimum.** The range is 65–120 px (was 56–120 px, native 56 px). 56 px is not usable: under Edge-to-edge top a band shorter than 65 px clips the bow-and-lace ornament, so the slider now starts at 65 px. “Restore native” and the “Non-compact (native)” preset now return this slider to 65 px; the compact preset still sets 65 px, so the install default is unchanged. The skin's ornament artwork (a fixed 56 px layer) is still drawn unscaled and is simply shifted down by (height − 56) px over a deep-blue fill, so what you see at the default 65 px is exactly the same as before. Stored values below 65 px are clamped up to 65 px. The Host schema description, the in-page description and preset tooltip, both READMEs and the source comments were updated to match.
+
 ## [0.1.9] — 2027-01-01
 
 ### Added
